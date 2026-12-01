@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import CalculatorDisguise from './components/CalculatorDisguise';
 import CompanionShell from './components/CompanionShell';
 import AmharicGuide from './components/AmharicGuide';
+import EvidenceVault from './components/EvidenceVault';
 
 export default function App() {
   const { t } = useTranslation();
@@ -32,6 +33,9 @@ export default function App() {
       renderTab={(activeTab) => {
         if (activeTab === 'guide') {
           return <AmharicGuide />;
+        }
+        if (activeTab === 'vault') {
+          return <EvidenceVault />;
         }
         return (
           <section className="card">
