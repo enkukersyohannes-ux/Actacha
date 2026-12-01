@@ -5,6 +5,7 @@ import CompanionShell from './components/CompanionShell';
 import AmharicGuide from './components/AmharicGuide';
 import EvidenceVault from './components/EvidenceVault';
 import CallbackScheduler from './components/CallbackScheduler';
+import ServiceFinder from './components/ServiceFinder';
 
 export default function App() {
   const { t } = useTranslation();
@@ -40,6 +41,9 @@ export default function App() {
         }
         if (activeTab === 'callback') {
           return <CallbackScheduler />;
+        }
+        if (activeTab === 'services') {
+          return <ServiceFinder />;
         }
         return (
           <section className="card">
