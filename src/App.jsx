@@ -4,6 +4,7 @@ import CalculatorDisguise from './components/CalculatorDisguise';
 import CompanionShell from './components/CompanionShell';
 import AmharicGuide from './components/AmharicGuide';
 import EvidenceVault from './components/EvidenceVault';
+import CallbackScheduler from './components/CallbackScheduler';
 
 export default function App() {
   const { t } = useTranslation();
@@ -36,6 +37,9 @@ export default function App() {
         }
         if (activeTab === 'vault') {
           return <EvidenceVault />;
+        }
+        if (activeTab === 'callback') {
+          return <CallbackScheduler />;
         }
         return (
           <section className="card">
