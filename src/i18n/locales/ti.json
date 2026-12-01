@@ -1,0 +1,84 @@
+{
+  "demoBanner": "መርኣዪ ሁነታ፡ ሰብ ስራሕ ሓበሬታ ጥራይ — ናይ ሓቂ ውልቃዊ ሓበሬታ ኣይእከብን",
+  "appTitle": "መስከረም",
+  "appSubtitle": "ኣብ ዝደለኹም ግዜ ከተቋርጹ ትኽእሉ",
+  "quickExit": "ቅልጡፍ መውጽኢ",
+  "panicHint": "ንምውጻእ ቅልጡፍ መውጽኢ ጠውቑ፣ ኩርናዕ ክልተ ግዜ ንኽኡ ወይ ስልኪ ነቕንቑ።",
+  "youCanStop": "ብናይ ባዕልኹም ፍጥነት ኪዱ። ኣብ ዝደለኹም ግዜ ከተቋርጹ ትኽእሉ።",
+  "emergencyTitle": "ኣብ ህጹጽ ሓደጋ ዲኹም ዘለኹም?",
+  "emergencyPolice": "ፖሊስ 991",
+  "emergencyHelpline": "ሃገራዊ መስመር ሓገዝ 7711",
+  "nav": {
+    "guide": "መምርሒ",
+    "vault": "ካዝና",
+    "callback": "ቆጸራ ጻውዒት",
+    "services": "ኣገልግሎታት",
+    "ussd": "USSD"
+  },
+  "guide": {
+    "title": "ውሑስ መምርሒ",
+    "intro": "ሓበሬታን ኣማራጺታትን ጥራይ እየ ዝህብ። ዝኾነ ጸብጻብ ብባዕሉ ኣይለኣኽን።",
+    "placeholder": "ሕቶኹም ወይ ዝስምዓኩም ጽሓፉ...",
+    "send": "ስደድ",
+    "speak": "ብድምጺ ተዛረቡ",
+    "stopSpeak": "ድምጺ ኣቋርጽ",
+    "readAloud": "ኣንብብ",
+    "voiceUnsupported": "ኣብዚ መሳርሒ ድምጺ ኣይድገፍን — ጽሑፍ ወይ መጠውቂታት ተጠቐሙ።",
+    "options": {
+      "medical72": "ኣብ ውሽጢ 72 ሰዓት ሕክምናዊ ሓገዝ",
+      "legal": "ሕጋዊ ሓገዝ",
+      "shelter": "ውሑስ መዕቆቢ",
+      "psychosocial": "ስነ-ልቦናዊ ደገፍ",
+      "justTalk": "ክዛረብ ጥራይ እየ ዝደሊ"
+    },
+    "scenariosTitle": "መርኣዪ ኩነታት",
+    "fallbackBadge": "ቅድሚ ሕጂ ዝተዳለወ ውሑስ መልሲ"
+  },
+  "vault": {
+    "title": "ውልቃዊ ካዝና መርትዖ (ኣብ መሳርሒኹም ጥራይ)",
+    "subtitle": "ኩሎም መዘኻኸሪታት፡ ስእልታትን ድምጽታትን ብAES-GCM ኣብ መሳርሒኹም ይምስጠሩ።",
+    "passphraseLabel": "መሕለፊ ቃል",
+    "unlockBtn": "ካዝና ክፈት",
+    "lockBtn": "ካዝና ዕጾ",
+    "addNote": "መዘኻኸሪ ወስኽ",
+    "addPhoto": "ስእሊ ወስኽ",
+    "recordVoice": "ድምጺ ቅዳሕ",
+    "stopRecord": "ምቕዳሕ ኣቋርጽ",
+    "notePlaceholder": "ዕለትን ዘጋጠመን ብቃላትኩም ጽሓፉ...",
+    "saveItem": "ኣብ ካዝና ኣቐምጥ",
+    "hashLabel": "SHA-256 መረጋገጺ",
+    "shareBtn": "ንኣገልግሎት ኣካፍል",
+    "eraseAll": "ኩሉ ሰርዝ",
+    "eraseConfirm": "ኩሎም ዝተቐመጡ መርትዖታት ካብዚ መሳርሒ ክሰርዙ ድዮም?",
+    "consentTitle": "ንጹር ፍቓድ የድሊ",
+    "consentBody": "ብዘይ ንጹር ፍቓድኩም ዝኾነ ነገር ካብዚ ስልኪ ኣይወጽእን። ንምክፋል ድሉዋት ዲኹም?",
+    "consentConfirm": "እወ፡ ፍቓድ እህብ",
+    "consentCancel": "ግደፎ"
+  },
+  "callback": {
+    "title": "ውሑስ ቆጸራ ዳግመ-ጻውዒት",
+    "subtitle": "ስም ኣየድልን። ስም-ኣልቦ መለለዪ ቁጽሪ ጥራይ ንጥቀም።",
+    "dayLabel": "ውሑስ መዓልቲ",
+    "timeLabel": "ውሑስ ሰዓት",
+    "methodLabel": "ውሑስ መንገዲ ርክብ",
+    "noteLabel": "ሓጺር ውሑስ መዘኻኸሪ (ኣማራጺ)",
+    "submit": "ቆጸራ ኣቐምጥ",
+    "successTitle": "ሕቶኹም ተቐሚጡ ኣሎ",
+    "anonIdLabel": "ስም-ኣልቦ መለለዪኹም"
+  },
+  "services": {
+    "title": "መውጽኢ ኣገልግሎታት ደገፍ",
+    "needFilter": "ዓይነት ሓገዝ",
+    "regionFilter": "ክልል / ከተማ",
+    "all": "ኩሉ",
+    "lastVerified": "መወዳእታ ዝተረጋገጸሉ",
+    "offlineReady": "ብዘይ ኢንተርነት ንምጥቃም ተቐሚጡ"
+  },
+  "ussd": {
+    "title": "መምሰሊ USSD (Simulated)",
+    "notice": "መርኣዪ ጥራይ — ዝኾነ ቁጽሪ ስልኪ ኣይቅመጥን።",
+    "dialBtn": "*123# ደውል",
+    "sendBtn": "ስደድ",
+    "resetBtn": "ዳግማይ ጀምር"
+  }
+}

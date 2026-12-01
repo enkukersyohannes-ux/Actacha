@@ -1,0 +1,84 @@
+{
+  "demoBanner": "Demo mode: synthetic data only — no real survivor details collected",
+  "appTitle": "Meskerem",
+  "appSubtitle": "You can stop any time",
+  "quickExit": "Quick Exit",
+  "panicHint": "Tap Quick Exit, double-tap the top-left corner, or shake your phone to return to the calculator.",
+  "youCanStop": "Take your time. You are in control, and you can stop any time.",
+  "emergencyTitle": "Are you in immediate danger?",
+  "emergencyPolice": "Police 991",
+  "emergencyHelpline": "GBV Helpline 7711",
+  "nav": {
+    "guide": "Guide",
+    "vault": "Vault",
+    "callback": "Callback",
+    "services": "Services",
+    "ussd": "USSD"
+  },
+  "guide": {
+    "title": "Safe Information Guide",
+    "intro": "I share information and options only. Nothing is reported automatically.",
+    "placeholder": "Type a question or share what feels safe...",
+    "send": "Send",
+    "speak": "Voice input",
+    "stopSpeak": "Stop voice",
+    "readAloud": "Listen",
+    "voiceUnsupported": "Voice input is not supported in this browser — please use buttons or text.",
+    "options": {
+      "medical72": "Medical care within 72 hours",
+      "legal": "Legal aid",
+      "shelter": "Safe shelter",
+      "psychosocial": "Psychosocial support",
+      "justTalk": "I just want to talk"
+    },
+    "scenariosTitle": "Demo Scenarios",
+    "fallbackBadge": "Safe offline guidance"
+  },
+  "vault": {
+    "title": "On-Device Evidence Vault",
+    "subtitle": "Notes, photos, and voice notes are encrypted on your device using AES-GCM. Nothing leaves unless you choose.",
+    "passphraseLabel": "Vault passphrase (kept in memory only while open)",
+    "unlockBtn": "Open Vault",
+    "lockBtn": "Lock Vault",
+    "addNote": "Add Note",
+    "addPhoto": "Add Photo",
+    "recordVoice": "Record Voice",
+    "stopRecord": "Stop Recording",
+    "notePlaceholder": "Write dates or details in your own words...",
+    "saveItem": "Encrypt & Save",
+    "hashLabel": "SHA-256 integrity",
+    "shareBtn": "Share with a service",
+    "eraseAll": "Erase everything",
+    "eraseConfirm": "Permanently erase every encrypted item from this device?",
+    "consentTitle": "Explicit Consent Required",
+    "consentBody": "Nothing leaves this device without your explicit permission. Do you choose to prepare this selected record for sharing with a support service?",
+    "consentConfirm": "Yes, I give consent",
+    "consentCancel": "Cancel"
+  },
+  "callback": {
+    "title": "Safe-Time Callback Scheduler",
+    "subtitle": "No real name is collected. Only an anonymous reference ID is stored.",
+    "dayLabel": "Safe day window",
+    "timeLabel": "Safe time window",
+    "methodLabel": "Safe contact method",
+    "noteLabel": "Optional safe code word / note",
+    "submit": "Save Callback Window",
+    "successTitle": "Safe window saved",
+    "anonIdLabel": "Your anonymous ID"
+  },
+  "services": {
+    "title": "Verified Support Services (Synthetic)",
+    "needFilter": "Filter by need",
+    "regionFilter": "Filter by region",
+    "all": "All",
+    "lastVerified": "Last verified",
+    "offlineReady": "Cached offline for low connectivity"
+  },
+  "ussd": {
+    "title": "USSD Feature-Phone Simulator (Simulated)",
+    "notice": "Simulated only — no phone numbers are stored and no live carrier is connected.",
+    "dialBtn": "Dial *123#",
+    "sendBtn": "Send",
+    "resetBtn": "Reset"
+  }
+}

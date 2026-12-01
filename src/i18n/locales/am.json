@@ -1,0 +1,84 @@
+{
+  "demoBanner": "የማሳያ ሁነታ፡ ሰው ሰራሽ (ምናባዊ) መረጃ ብቻ — እውነተኛ የግለሰብ መረጃ አይሰበሰብም",
+  "appTitle": "መስከረም",
+  "appSubtitle": "በፈለጉት ጊዜ ማቆም ይችላሉ",
+  "quickExit": "ፈጣን መውጫ",
+  "panicHint": "ለመውጣት ፈጣን መውጫን ይንኩ፣ ማእዘኑን ሁለቴ ይንኩ ወይም ስልኩን ያናውጡ።",
+  "youCanStop": "በራስዎ ፍጥነት ይሂዱ። በፈለጉት ጊዜ ማቆም ይችላሉ።",
+  "emergencyTitle": "አስቸኳይ አደጋ ላይ ነዎት?",
+  "emergencyPolice": "ፖሊስ 991",
+  "emergencyHelpline": "ብሔራዊ የድጋፍ መስመር 7711",
+  "nav": {
+    "guide": "መመሪያ",
+    "vault": "ካዝና",
+    "callback": "ጥሪ ቀጠሮ",
+    "services": "አገልግሎቶች",
+    "ussd": "USSD"
+  },
+  "guide": {
+    "title": "ደህንነቱ የተጠበቀ መመሪያ",
+    "intro": "ምርጫዎችን እና መረጃን ብቻ እሰጣለሁ። ምንም ሪፖርት በራስ-ሰር አይላክም።",
+    "placeholder": "ጥያቄዎን ወይም የሚሰማዎትን ይጻፉ...",
+    "send": "ላክ",
+    "speak": "ድምጽ ይናገሩ",
+    "stopSpeak": "ድምጽ አቁም",
+    "readAloud": "አንብብ",
+    "voiceUnsupported": "በዚህ መሳሪያ ላይ የድምጽ ግቤት አይደገፍም — ጽሑፍ ወይም ቁልፎችን ይጠቀሙ።",
+    "options": {
+      "medical72": "በ72 ሰዓት ውስጥ የሕክምና እርዳታ",
+      "legal": "የሕግ እርዳታ",
+      "shelter": "ደህንነቱ የተጠበቀ መጠለያ",
+      "psychosocial": "የስነ-ልቦና ድጋፍ",
+      "justTalk": "መነጋገር ብቻ እፈልጋለሁ"
+    },
+    "scenariosTitle": "የማሳያ ሁኔታዎች",
+    "fallbackBadge": "ከመስመር ውጭ ደህንነቱ የተጠበቀ መልስ"
+  },
+  "vault": {
+    "title": "የግል መረጃ ካዝና (በመሳሪያዎ ላይ ብቻ)",
+    "subtitle": "ሁሉም ማስታወሻዎች፣ ፎቶዎች እና ድምጾች በመሳሪያዎ ላይ በAES-GCM ይመሰጠራሉ።",
+    "passphraseLabel": "የይለፍ ቃል (በማስታወሻዎ ውስጥ ብቻ የሚቆይ)",
+    "unlockBtn": "ካዝና ክፈት",
+    "lockBtn": "ካዝና ዝጋ",
+    "addNote": "ማስታወሻ ጨምር",
+    "addPhoto": "ፎቶ ጨምር",
+    "recordVoice": "ድምጽ ቅዳ",
+    "stopRecord": "ቀረጻ አቁም",
+    "notePlaceholder": "ቀን እና የሆነውን ነገር በራስዎ ቃላት ይጻፉ...",
+    "saveItem": "በካዝና አስቀምጥ",
+    "hashLabel": "SHA-256 ማረጋገጫ",
+    "shareBtn": "ለአገልግሎት አጋራ",
+    "eraseAll": "ሁሉንም አጥፋ",
+    "eraseConfirm": "ሁሉንም የተቀመጡ ማስታወሻዎች ከዚህ መሳሪያ እስከመጨረሻው ይሰረዙ?",
+    "consentTitle": "ግልጽ ፈቃድ ያስፈልጋል",
+    "consentBody": "ያለ እርስዎ ግልጽ ፈቃድ ምንም ነገር ከዚህ ስልክ አይወጣም። ይህን የተመረጠ መረጃ ለተመረጠ የድጋፍ አገልግሎት ለማጋራት ዝግጁ ነዎት?",
+    "consentConfirm": "አዎ፣ ፈቃድ እሰጣለሁ",
+    "consentCancel": "ተወው"
+  },
+  "callback": {
+    "title": "ደህንነቱ የተጠበቀ የመልሶ ጥሪ ቀጠሮ",
+    "subtitle": "ስም አያስፈልግም። የዘፈቀደ መለያ ቁጥር ብቻ እንጠቀማለን።",
+    "dayLabel": "ደህንነቱ የተጠበቀ ቀን",
+    "timeLabel": "ደህንነቱ የተጠበቀ ሰዓት",
+    "methodLabel": "ደህንነቱ የተጠበቀ መንገድ",
+    "noteLabel": "አጭር ደህንነቱ የተጠበቀ ማስታወሻ (አማራጭ)",
+    "submit": "ቀጠሮ አስቀምጥ",
+    "successTitle": "ጥያቄዎ ተቀምጧል",
+    "anonIdLabel": "የእርስዎ ስም-አልባ መለያ"
+  },
+  "services": {
+    "title": "የድጋፍ አገልግሎቶች ማውጫ",
+    "needFilter": "የእርዳታ ዓይነት",
+    "regionFilter": "ክልል / ከተማ",
+    "all": "ሁሉም",
+    "lastVerified": "መጨረሻ የተረጋገጠበት",
+    "offlineReady": "ከመስመር ውጭ ለመጠቀም ተቀምጧል"
+  },
+  "ussd": {
+    "title": "የUSSD ማስመሰያ (Simulated)",
+    "notice": "ማስመሰያ ብቻ — ምንም የስልክ ቁጥር አይቀመጥም።",
+    "dialBtn": "*123# ደውል",
+    "sendBtn": "ላክ",
+    "resetBtn": "እንደገና ጀምር"
+  }
+}

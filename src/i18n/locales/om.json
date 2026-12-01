@@ -1,0 +1,84 @@
+{
+  "demoBanner": "Haala Agarsiisaa: Odeeffannoo fakkeenyaa qofa — odeeffannoon dhugaa hin funaanamu",
+  "appTitle": "Meskerem",
+  "appSubtitle": "Yeroo barbaaddanitti dhaabuu dandeessu",
+  "quickExit": "Bahiinsa Ariifataa",
+  "panicHint": "Bahuuf cuqaasaa, golee lama tuqaa, ykn bilbila raasaa.",
+  "youCanStop": "Saffisa keessaniin deemaa. Yeroo barbaaddanitti dhaabuu dandeessu.",
+  "emergencyTitle": "Balaa ariifachiisaa keessa jirtuu?",
+  "emergencyPolice": "Poolisii 991",
+  "emergencyHelpline": "Sarara Gargaarsaa 7711",
+  "nav": {
+    "guide": "Qajeelfama",
+    "vault": "Kuusaa",
+    "callback": "Deebii Bilbilaa",
+    "services": "Tajaajila",
+    "ussd": "USSD"
+  },
+  "guide": {
+    "title": "Qajeelfama Nageenyaa",
+    "intro": "Odeeffannoo fi filannoowwan qofan kenna. Gabaasni ofumaan hin ergamu.",
+    "placeholder": "Gaaffii ykn yaada keessan barreessaa...",
+    "send": "Ergi",
+    "speak": "Sagaleen dubbadhu",
+    "stopSpeak": "Dhaabi",
+    "readAloud": "Dubbisi",
+    "voiceUnsupported": "Meeshaa kana irratti sagaleen hin deeggaramu — barreeffama fayyadamaa.",
+    "options": {
+      "medical72": "Sa'aatii 72 keessatti yaala fayyaa",
+      "legal": "Gargaarsa seeraa",
+      "shelter": "Bakka qubsumaa nageenyaa",
+      "psychosocial": "Deeggarsa sammuu fi hawaasaa",
+      "justTalk": "Haasa'uu qofan barbaada"
+    },
+    "scenariosTitle": "Haalota Agarsiisaa",
+    "fallbackBadge": "Deebii qophaa'aa (offline)"
+  },
+  "vault": {
+    "title": "Kuusaa Ragaa (Meeshaa keessan qofa irratti)",
+    "subtitle": "Yaadannoon, suuraan fi sagaleen AES-GCM tiin meeshaa keessan irratti cufama.",
+    "passphraseLabel": "Jecha darbii keessan",
+    "unlockBtn": "Kuusaa Bani",
+    "lockBtn": "Kuusaa Cufi",
+    "addNote": "Yaadannoo dabali",
+    "addPhoto": "Suuraa dabali",
+    "recordVoice": "Sagalee waraabi",
+    "stopRecord": "Waraabbii dhaabi",
+    "notePlaceholder": "Guyyaa fi waan ta'e barreessaa...",
+    "saveItem": "Kuusaa keessa kaa'i",
+    "hashLabel": "Mirkaneeffannoo SHA-256",
+    "shareBtn": "Tajaajilaaf qoodi",
+    "eraseAll": "Hunda Haqi",
+    "eraseConfirm": "Ragaawwan meeshaa kana irra jiran hunda haquu barbaadduu?",
+    "consentTitle": "Hayyama Ifaa Barbaachisa",
+    "consentBody": "Hayyama keessan malee homtuu meeshaa kana irraa hin bahu. Qooduuf qophiidhaa?",
+    "consentConfirm": "Eeyyee, nan hayyama",
+    "consentCancel": "Dhiisi"
+  },
+  "callback": {
+    "title": "Beellama Bilbila Nageenyaa",
+    "subtitle": "Maqaan hin barbaachisu. Eenyummeessaa dhokataa qofa fayyadamna.",
+    "dayLabel": "Guyyaa mijataa",
+    "timeLabel": "Sa'aatii mijataa",
+    "methodLabel": "Haala qunnamtii mijataa",
+    "noteLabel": "Yaadannoo gabaabaa (dirqama miti)",
+    "submit": "Beellama qabsiisi",
+    "successTitle": "Gaaffiin keessan olkaa'ameera",
+    "anonIdLabel": "Eenyummeessaa dhokataa keessan"
+  },
+  "services": {
+    "title": "Tarree Tajaajiloota Deeggarsaa",
+    "needFilter": "Gosa gargaarsaa",
+    "regionFilter": "Naannoo / Magaalaa",
+    "all": "Hunda",
+    "lastVerified": "Yeroo dhumaa mirkanaa'e",
+    "offlineReady": "Offline tti fayyadamuuf qophaa'e"
+  },
+  "ussd": {
+    "title": "Fakkeessituu USSD (Simulated)",
+    "notice": "Agarsiisa qofa — lakkoofsi bilbilaa hin kuufamu.",
+    "dialBtn": "*123# Bilbili",
+    "sendBtn": "Ergi",
+    "resetBtn": "Irra deebi'i"
+  }
+}

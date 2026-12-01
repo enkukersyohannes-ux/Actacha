@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Calculator">
+  <rect width="512" height="512" rx="108" fill="#2d3734" />
+  <rect x="88" y="80" width="336" height="96" rx="20" fill="#dfe5e1" />
+  <rect x="88" y="212" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="176" y="212" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="264" y="212" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="352" y="212" width="72" height="64" rx="14" fill="#c78b59" />
+  <rect x="88" y="292" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="176" y="292" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="264" y="292" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="352" y="292" width="72" height="64" rx="14" fill="#c78b59" />
+  <rect x="88" y="372" width="160" height="64" rx="14" fill="#4f5d58" />
+  <rect x="264" y="372" width="72" height="64" rx="14" fill="#4f5d58" />
+  <rect x="352" y="372" width="72" height="64" rx="14" fill="#5e8c7f" />
+</svg>
