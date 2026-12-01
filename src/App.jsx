@@ -1,14 +1,13 @@
 import { useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import CalculatorDisguise from './components/CalculatorDisguise';
 import CompanionShell from './components/CompanionShell';
 import AmharicGuide from './components/AmharicGuide';
 import EvidenceVault from './components/EvidenceVault';
 import CallbackScheduler from './components/CallbackScheduler';
 import ServiceFinder from './components/ServiceFinder';
+import UssdSimulator from './components/UssdSimulator';
 
 export default function App() {
-  const { t } = useTranslation();
   const [unlocked, setUnlocked] = useState(false);
   const [sessionEpoch, setSessionEpoch] = useState(0);
 
@@ -33,24 +32,11 @@ export default function App() {
       key={sessionEpoch}
       onPanicExit={handlePanicExit}
       renderTab={(activeTab) => {
-        if (activeTab === 'guide') {
-          return <AmharicGuide />;
-        }
-        if (activeTab === 'vault') {
-          return <EvidenceVault />;
-        }
-        if (activeTab === 'callback') {
-          return <CallbackScheduler />;
-        }
-        if (activeTab === 'services') {
-          return <ServiceFinder />;
-        }
-        return (
-          <section className="card">
-            <h2 className="card-title">{t(`nav.${activeTab}`)}</h2>
-            <p className="muted">{t('youCanStop')}</p>
-          </section>
-        );
+        if (activeTab === 'guide') return <AmharicGuide />;
+        if (activeTab === 'vault') return <EvidenceVault />;
+        if (activeTab === 'callback') return <CallbackScheduler />;
+        if (activeTab === 'services') return <ServiceFinder />;
+        return <UssdSimulator />;
       }}
     />
   );
