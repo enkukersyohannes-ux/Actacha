@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CalculatorDisguise from './components/CalculatorDisguise';
 import CompanionShell from './components/CompanionShell';
+import AmharicGuide from './components/AmharicGuide';
 
 export default function App() {
   const { t } = useTranslation();
@@ -28,12 +29,17 @@ export default function App() {
     <CompanionShell
       key={sessionEpoch}
       onPanicExit={handlePanicExit}
-      renderTab={(activeTab) => (
-        <section className="card">
-          <h2 className="card-title">{t(`nav.${activeTab}`)}</h2>
-          <p className="muted">{t('youCanStop')}</p>
-        </section>
-      )}
+      renderTab={(activeTab) => {
+        if (activeTab === 'guide') {
+          return <AmharicGuide />;
+        }
+        return (
+          <section className="card">
+            <h2 className="card-title">{t(`nav.${activeTab}`)}</h2>
+            <p className="muted">{t('youCanStop')}</p>
+          </section>
+        );
+      }}
     />
   );
 }
