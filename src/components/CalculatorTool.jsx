@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { evaluateExpression } from '../lib/calculatorMath';
 
-export default function CalculatorTool({ onHaptic }) {
+const SECRET_EXPRESSION = '12+34';
+
+export default function CalculatorTool({ onHaptic, onUnlockSafeSpace }) {
   const [expression, setExpression] = useState('');
   const [display, setDisplay] = useState('0');
   const [evaluated, setEvaluated] = useState(false);
@@ -25,6 +27,14 @@ export default function CalculatorTool({ onHaptic }) {
       return;
     }
     if (val === '=') {
+      const normalized = expression.replace(/\s+/g, '');
+      if (normalized === SECRET_EXPRESSION && onUnlockSafeSpace) {
+        setExpression('');
+        setDisplay('0');
+        setEvaluated(false);
+        onUnlockSafeSpace();
+        return;
+      }
       if (!expression) return;
       const res = evaluateExpression(expression);
       setDisplay(res);
@@ -39,6 +49,24 @@ export default function CalculatorTool({ onHaptic }) {
     setExpression(next);
     setDisplay(next);
   };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key >= '0' && e.key <= '9') press(e.key);
+      else if (e.key === '+' || e.key === '-' || e.key === '.' || e.key === '%') press(e.key);
+      else if (e.key === '*') press('×');
+      else if (e.key === '/') {
+        e.preventDefault();
+        press('÷');
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        press('=');
+      } else if (e.key === 'Backspace') press('⌫');
+      else if (e.key === 'Escape') press('C');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const keys = [
     'C', '⌫', '%', '÷',

@@ -15,6 +15,13 @@
     "services": "Tajaajila",
     "ussd": "USSD"
   },
+  "safeNav": {
+    "guide": "Qajeelfama",
+    "vault": "Kuusaa",
+    "callback": "Deebii Bilbilaa",
+    "services": "Tajaajila",
+    "ussd": "USSD"
+  },
   "guide": {
     "title": "Qajeelfama Nageenyaa",
     "intro": "Odeeffannoo fi filannoowwan qofan kenna. Gabaasni ofumaan hin ergamu.",

@@ -579,3 +579,159 @@ a {
   overflow: hidden;
   z-index: 1;
 }
+
+/* ---------- Safe Space (Add-Only Section 10) ---------- */
+.corner-panic-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  z-index: 110;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.calm-note {
+  background: var(--secondary-soft);
+  border: 2px solid var(--secondary);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emergency-strip {
+  background: var(--sos-soft);
+  border: 2px solid var(--sos);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emergency-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.emergency-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--sos);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+[data-a11y-mode='true'] .chip-grid {
+  grid-template-columns: 1fr;
+}
+
+.chip-btn {
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chip-btn--active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-bubble {
+  padding: 12px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+}
+
+.chat-bubble--user {
+  align-self: flex-end;
+  max-width: 86%;
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.chat-bubble--assistant {
+  align-self: flex-start;
+  max-width: 94%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+
+.badge--verified {
+  background: var(--secondary-soft);
+  border-color: var(--secondary);
+}
+
+.phone-frame {
+  max-width: 340px;
+  margin: 0 auto;
+  background: #272d2b;
+  color: #eef2ef;
+  border-radius: 26px;
+  padding: 16px;
+  border: 3px solid #4d5954;
+}
+
+.phone-screen {
+  background: #d8e4d4;
+  color: #162218;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 185px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+  border: 2px solid #8ea08a;
+}
+
+.phone-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.phone-key {
+  min-height: 48px;
+  border-radius: 10px;
+  background: #3d4642;
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid #596660;
+  cursor: pointer;
+}

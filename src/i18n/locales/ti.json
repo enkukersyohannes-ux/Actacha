@@ -15,6 +15,13 @@
     "services": "ኣገልግሎታት",
     "ussd": "USSD"
   },
+  "safeNav": {
+    "guide": "መምርሒ",
+    "vault": "ካዝና",
+    "callback": "ቆጸራ ጻውዒት",
+    "services": "ኣገልግሎታት",
+    "ussd": "USSD"
+  },
   "guide": {
     "title": "ውሑስ መምርሒ",
     "intro": "ሓበሬታን ኣማራጺታትን ጥራይ እየ ዝህብ። ዝኾነ ጸብጻብ ብባዕሉ ኣይለኣኽን።",

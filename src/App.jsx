@@ -12,6 +12,12 @@ import PsychologistSection from './components/PsychologistSection';
 import LegalHelpSection from './components/LegalHelpSection';
 import NearbyGpsSection from './components/NearbyGpsSection';
 import EnatLoanSection from './components/EnatLoanSection';
+import SafeSpaceShell from './components/SafeSpaceShell';
+import AmharicGuide from './components/AmharicGuide';
+import EvidenceVault from './components/EvidenceVault';
+import CallbackScheduler from './components/CallbackScheduler';
+import ServiceFinder from './components/ServiceFinder';
+import UssdSimulator from './components/UssdSimulator';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -21,6 +27,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [sosOpen, setSosOpen] = useState(false);
   const [sosLinkMsg, setSosLinkMsg] = useState('');
+  const [safeSpaceOpen, setSafeSpaceOpen] = useState(false);
+  const [safeSpaceEpoch, setSafeSpaceEpoch] = useState(0);
+  const [panicLanding, setPanicLanding] = useState(false);
 
   const [prefs, setPrefs] = useState({
     preferredLanguage: 'en',
@@ -143,6 +152,50 @@ export default function App() {
 
   const sosLinks = sosLinkMsg.includes('|') ? sosLinkMsg.split('|') : null;
 
+  const handleOpenSafeSpace = useCallback(() => {
+    setSafeSpaceEpoch((n) => n + 1);
+    setSafeSpaceOpen(true);
+    setPanicLanding(false);
+  }, []);
+
+  // Panic exit clears all in-memory Safe Space state, locks Vault, and returns instantly to Weather landing
+  const handleSafeSpacePanicExit = useCallback(() => {
+    setSafeSpaceOpen(false);
+    setSafeSpaceEpoch((n) => n + 1);
+    setShowAuth(false);
+    setActiveTab('home');
+    setPanicLanding(true);
+    document.title = 'Enat';
+  }, []);
+
+  if (safeSpaceOpen) {
+    return (
+      <SafeSpaceShell
+        key={safeSpaceEpoch}
+        prefs={prefs}
+        onPanicExit={handleSafeSpacePanicExit}
+        renderSection={(safeTab, setSafeTab) => {
+          if (safeTab === 'guide') {
+            return (
+              <AmharicGuide
+                onNavigateEnatSection={(targetTab) => {
+                  setSafeSpaceOpen(false);
+                  setSafeSpaceEpoch((n) => n + 1);
+                  setPanicLanding(false);
+                  setActiveTab(targetTab);
+                }}
+              />
+            );
+          }
+          if (safeTab === 'vault') return <EvidenceVault />;
+          if (safeTab === 'callback') return <CallbackScheduler />;
+          if (safeTab === 'services') return <ServiceFinder />;
+          return <UssdSimulator onGoSection={(tab) => setSafeTab(tab)} />;
+        }}
+      />
+    );
+  }
+
   return (
     <div className="app-frame">
       <a href="#main-content" className="skip-link">
@@ -192,6 +245,15 @@ export default function App() {
       <main id="main-content" className="main-area" tabIndex={-1}>
         {!authChecked ? (
           <div className="card">Loading Enat...</div>
+        ) : panicLanding ? (
+          <WeatherView
+            isLanding
+            onOpenAuth={() => {
+              setPanicLanding(false);
+              if (!user) setShowAuth(true);
+            }}
+            onSpeak={handleSpeak}
+          />
         ) : user ? (
           <DashboardShell
             user={user}
@@ -216,7 +278,12 @@ export default function App() {
                 return <EnatLoanSection user={user} onSpeak={handleSpeak} />;
               }
               if (tab === 'calculator') {
-                return <CalculatorTool onHaptic={() => triggerHaptic(prefs.haptics, [20])} />;
+                return (
+                  <CalculatorTool
+                    onHaptic={() => triggerHaptic(prefs.haptics, [20])}
+                    onUnlockSafeSpace={handleOpenSafeSpace}
+                  />
+                );
               }
               if (tab === 'settings') {
                 return (
@@ -232,7 +299,7 @@ export default function App() {
               return (
                 <section className="card">
                   <h2 className="card-title">{t(`nav.${tab}`)}</h2>
-                  <p className="muted">Coming up in the next build phase.</p>
+                  <p className="muted">Section unavailable.</p>
                 </section>
               );
             }}
