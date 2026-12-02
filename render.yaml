@@ -1,21 +1,16 @@
 services:
   - type: web
-    name: simple-calc-pwa
-    runtime: static
+    name: enat-app
+    runtime: node
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: no-referrer
-      - path: /sw.js
-        name: Cache-Control
-        value: no-cache
+    startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
-      - key: VITE_SUPABASE_URL
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
         sync: false
-      - key: VITE_SUPABASE_ANON_KEY
-        sync: false
+      - key: TRUST_PROXY
+        value: "1"

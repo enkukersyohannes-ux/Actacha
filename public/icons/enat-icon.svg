@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Enat">
+  <rect width="512" height="512" rx="112" fill="#6b3e52" />
+  <circle cx="256" cy="212" r="96" fill="#f8efe9" opacity="0.95" />
+  <path
+    d="M156 364c24-44 64-66 100-66s76 22 100 66"
+    fill="none"
+    stroke="#f2c48d"
+    stroke-width="32"
+    stroke-linecap="round"
+  />
+  <circle cx="256" cy="212" r="44" fill="#c9705b" />
+</svg>

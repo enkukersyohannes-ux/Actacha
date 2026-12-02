@@ -7,32 +7,32 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/calc-icon.svg', 'icons/calc-192.png', 'icons/calc-512.png', 'fonts/*.woff2'],
+      includeAssets: ['icons/enat-icon.svg', 'icons/enat-192.png', 'icons/enat-512.png', 'fonts/*.woff2'],
       manifest: {
-        name: 'Simple Calc',
-        short_name: 'Calc',
-        description: 'Everyday offline calculator',
-        theme_color: '#f4f3ef',
-        background_color: '#f4f3ef',
+        name: 'Enat',
+        short_name: 'Enat',
+        description: 'Mobile-first accessible companion for women — weather, support, legal help, GPS, and Enat loans',
+        theme_color: '#6b3e52',
+        background_color: '#faf8f5',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
         scope: '/',
         icons: [
           {
-            src: '/icons/calc-192.png',
+            src: '/icons/enat-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable',
           },
           {
-            src: '/icons/calc-512.png',
+            src: '/icons/enat-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',
           },
           {
-            src: '/icons/calc-icon.svg',
+            src: '/icons/enat-icon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
           },
@@ -41,26 +41,41 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             urlPattern: ({ url }) =>
-              url.pathname.includes('/rest/v1/services') ||
-              url.pathname.includes('/rest/v1/content_snippets'),
+              url.hostname.includes('open-meteo.com'),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'meskerem-offline-directory',
+              cacheName: 'enat-weather-cache',
               networkTimeoutSeconds: 4,
-              expiration: {
-                maxEntries: 30,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 6 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith('/api/providers') ||
+              url.pathname.startsWith('/api/nearby'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'enat-directory-cache',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 7 },
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],
       },
     }),
   ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
+    },
+  },
 });
