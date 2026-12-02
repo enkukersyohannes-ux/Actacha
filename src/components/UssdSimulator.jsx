@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { runLocalUssdFallback } from '../lib/ussdFallback';
 
 function createSessionId() {
@@ -24,16 +23,19 @@ export default function UssdSimulator() {
     let raw = '';
 
     try {
-      if (!isSupabaseConfigured || !supabase || !navigator.onLine) {
+      if (!navigator.onLine) {
         throw new Error('offline');
       }
-      const { data, error } = await supabase.functions.invoke('ussd', {
-        body: { sessionId: currentSessionId, text: nextText },
+      const res = await fetch('/api/safe/ussd', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: currentSessionId, text: nextText }),
       });
-      if (error || typeof data !== 'string') {
+      const textBody = await res.text();
+      if (!res.ok || (!textBody.startsWith('CON ') && !textBody.startsWith('END '))) {
         throw new Error('fallback');
       }
-      raw = data;
+      raw = textBody;
     } catch {
       raw = runLocalUssdFallback(nextText);
     }

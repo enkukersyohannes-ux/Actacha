@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
@@ -16,7 +15,7 @@ import {
 
 const GUIDE_TIMEOUT_MS = 8000;
 
-export default function AmharicGuide() {
+export default function AmharicGuide({ onNavigateEnatSection }) {
   const { t, i18n } = useTranslation();
   const lang = ['am', 'om', 'ti', 'en'].includes(i18n.language) ? i18n.language : 'am';
 
@@ -51,24 +50,27 @@ export default function AmharicGuide() {
     let emergencyFlag = dangerDetected;
 
     try {
-      if (!isSupabaseConfigured || !supabase || !navigator.onLine) {
-        throw new Error('offline-or-demo');
+      if (!navigator.onLine) {
+        throw new Error('offline');
       }
 
-      const invokePromise = supabase.functions.invoke('guide', {
-        body: {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), GUIDE_TIMEOUT_MS);
+
+      const res = await fetch('/api/safe/guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
           lang,
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
-        },
+        }),
       });
+      window.clearTimeout(timeoutId);
 
-      const timeoutPromise = new Promise((_, reject) =>
-        window.setTimeout(() => reject(new Error('timeout')), GUIDE_TIMEOUT_MS)
-      );
-
-      const { data, error } = await Promise.race([invokePromise, timeoutPromise]);
-      if (error || !data?.reply) {
-        throw new Error(error?.message || 'empty-reply');
+      const data = await res.json();
+      if (!res.ok || !data?.reply) {
+        throw new Error(data?.error || 'fallback');
       }
 
       replyText = data.reply;
@@ -250,6 +252,35 @@ export default function AmharicGuide() {
           </button>
         </div>
       </form>
+
+      {onNavigateEnatSection && (
+        <section className="card stack-sm" aria-label="Connect to Enat support sections">
+          <span className="field-label">Direct Support Options (Your Choice)</span>
+          <div className="row-wrap">
+            <button
+              type="button"
+              className="btn btn--outline btn--sm"
+              onClick={() => onNavigateEnatSection('psychologist')}
+            >
+              💜 Psychologist Support
+            </button>
+            <button
+              type="button"
+              className="btn btn--outline btn--sm"
+              onClick={() => onNavigateEnatSection('nearby')}
+            >
+              📍 Nearby GPS & Shelters
+            </button>
+            <button
+              type="button"
+              className="btn btn--outline btn--sm"
+              onClick={() => onNavigateEnatSection('legal')}
+            >
+              ⚖️ Legal Help
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

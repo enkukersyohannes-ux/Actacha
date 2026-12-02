@@ -8,6 +8,7 @@ import authRoutes from './routes/auth.js';
 import providerRoutes from './routes/providers.js';
 import nearbyRoutes from './routes/nearby.js';
 import loanRoutes from './routes/loans.js';
+import safeSpaceRoutes from './routes/safeSpace.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -61,6 +62,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api', providerRoutes);
 app.use('/api', nearbyRoutes);
 app.use('/api', loanRoutes);
+app.use('/api/safe', safeSpaceRoutes);
 
 // Serve built Vite PWA static files when present
 const distDir = path.resolve(process.cwd(), 'dist');

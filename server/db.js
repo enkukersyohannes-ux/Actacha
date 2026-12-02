@@ -87,7 +87,19 @@ const SCHEMA_STATEMENTS = [
     lat REAL NOT NULL,
     lng REAL NOT NULL,
     hours TEXT NOT NULL,
-    accessibility_notes TEXT NOT NULL
+    accessibility_notes TEXT NOT NULL,
+    last_verified TEXT NOT NULL DEFAULT '2026-11-24'
+  )`,
+  `CREATE TABLE IF NOT EXISTS safe_callbacks (
+    id TEXT PRIMARY KEY,
+    anon_ref TEXT NOT NULL,
+    provider_id TEXT,
+    safe_day TEXT NOT NULL,
+    safe_window TEXT NOT NULL,
+    contact_method TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'am',
+    safe_note TEXT,
+    requested_date TEXT NOT NULL
   )`,
   `CREATE TABLE IF NOT EXISTS provider_requests (
     id TEXT PRIMARY KEY,
@@ -383,6 +395,14 @@ export async function initDb() {
 
   for (const stmt of SCHEMA_STATEMENTS) {
     await dbRun(stmt);
+  }
+  // Safe additive column migration for pre-existing local SQLite/Postgres databases
+  try {
+    await dbRun(
+      "ALTER TABLE nearby_places ADD COLUMN last_verified TEXT NOT NULL DEFAULT '2026-11-24'"
+    );
+  } catch {
+    // Column already exists
   }
   await seedIfEmpty();
 }
