@@ -22,6 +22,9 @@ export default function LegalHelpSection({ onSpeak }) {
   const [consultTarget, setConsultTarget] = useState(null); // { provider, type }
   const [caseType, setCaseType] = useState('domestic_violence');
   const [preferredTime, setPreferredTime] = useState('Weekday Morning (09:00–12:00)');
+  const [safeDay, setSafeDay] = useState('today_tomorrow');
+  const [safeWindow, setSafeWindow] = useState('09:00-12:00');
+  const [safeMethod, setSafeMethod] = useState('missed_call_ping');
   const [note, setNote] = useState('');
 
   useEffect(() => {
@@ -48,6 +51,28 @@ export default function LegalHelpSection({ onSpeak }) {
     e.preventDefault();
     if (!consultTarget) return;
     try {
+      if (consultTarget.type === 'callback') {
+        const res = await fetch('/api/safe/callbacks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            providerId: consultTarget.provider.id,
+            safeDay,
+            safeWindow,
+            contactMethod: safeMethod,
+            safeNote: note.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Could not save safe callback.');
+        setStatusMsg(
+          `Anonymous safe callback saved (${data.anonRef}) for ${safeDay} ${safeWindow} via ${safeMethod}. No name was stored.`
+        );
+        setConsultTarget(null);
+        setNote('');
+        return;
+      }
+
       const res = await apiRequest('/api/requests', {
         method: 'POST',
         body: JSON.stringify({
@@ -181,6 +206,7 @@ export default function LegalHelpSection({ onSpeak }) {
               <span className="badge">📍 {p.city}</span>
               <span className="badge">💳 {p.fees}</span>
               <span className="badge">🗣️ {p.languages.join(', ').toUpperCase()}</span>
+              <span className="badge badge--verified">✓ Last verified: {p.verifiedAt}</span>
             </div>
 
             <p className="muted" style={{ margin: 0 }}>
@@ -205,6 +231,13 @@ export default function LegalHelpSection({ onSpeak }) {
               >
                 ✉️ Send Message
               </button>
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => setConsultTarget({ provider: p, type: 'callback' })}
+              >
+                🔔 Request Callback
+              </button>
             </div>
           </article>
         ))
@@ -228,40 +261,101 @@ export default function LegalHelpSection({ onSpeak }) {
         <div className="modal-backdrop" role="dialog" aria-modal="true">
           <form className="modal-card stack-md" onSubmit={submitCaseRequest}>
             <h3 className="card-title" style={{ margin: 0 }}>
-              {consultTarget.type === 'consultation' ? 'Request Legal Consultation' : 'Send Legal Message'} —{' '}
-              {consultTarget.provider.name}
+              {consultTarget.type === 'consultation'
+                ? 'Request Legal Consultation'
+                : consultTarget.type === 'callback'
+                  ? 'Request Safe Callback (Anonymous)'
+                  : 'Send Legal Message'}{' '}
+              — {consultTarget.provider.name}
             </h3>
 
-            <div>
-              <label className="field-label" htmlFor="legal-case-type">
-                Case Type
-              </label>
-              <select
-                id="legal-case-type"
-                className="select"
-                value={caseType}
-                onChange={(e) => setCaseType(e.target.value)}
-              >
-                {CASE_TYPES.filter((c) => c.id !== 'all').map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {consultTarget.type === 'callback' ? (
+              <>
+                <p className="muted" style={{ margin: 0 }}>
+                  Stored with an anonymous ID only (no name or account link).
+                </p>
+                <div>
+                  <label className="field-label" htmlFor="legal-safe-day">
+                    Safe Day Window
+                  </label>
+                  <select
+                    id="legal-safe-day"
+                    className="select"
+                    value={safeDay}
+                    onChange={(e) => setSafeDay(e.target.value)}
+                  >
+                    <option value="today_tomorrow">Today / Tomorrow</option>
+                    <option value="weekdays">Weekdays (Mon–Fri)</option>
+                    <option value="weekend">Weekend (Sat–Sun)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="legal-safe-window">
+                    Safe Time Window
+                  </label>
+                  <select
+                    id="legal-safe-window"
+                    className="select"
+                    value={safeWindow}
+                    onChange={(e) => setSafeWindow(e.target.value)}
+                  >
+                    <option value="09:00-12:00">Morning (09:00–12:00)</option>
+                    <option value="12:00-15:00">Midday (12:00–15:00)</option>
+                    <option value="15:00-18:00">Afternoon (15:00–18:00)</option>
+                    <option value="18:00-20:00">Evening (18:00–20:00)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="legal-safe-method">
+                    Safe Contact Method
+                  </label>
+                  <select
+                    id="legal-safe-method"
+                    className="select"
+                    value={safeMethod}
+                    onChange={(e) => setSafeMethod(e.target.value)}
+                  >
+                    <option value="missed_call_ping">🔔 Missed-call ping only</option>
+                    <option value="voice_call">📞 Neutral voice check-in</option>
+                    <option value="trusted_friend_code">🤝 Trusted contact code word</option>
+                    <option value="ussd_alert">📱 USSD callback prompt</option>
+                  </select>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <label className="field-label" htmlFor="legal-case-type">
+                    Case Type
+                  </label>
+                  <select
+                    id="legal-case-type"
+                    className="select"
+                    value={caseType}
+                    onChange={(e) => setCaseType(e.target.value)}
+                  >
+                    {CASE_TYPES.filter((c) => c.id !== 'all').map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-            <div>
-              <label className="field-label" htmlFor="legal-time">
-                Preferred Time
-              </label>
-              <input
-                id="legal-time"
-                type="text"
-                className="input"
-                value={preferredTime}
-                onChange={(e) => setPreferredTime(e.target.value)}
-              />
-            </div>
+                <div>
+                  <label className="field-label" htmlFor="legal-time">
+                    Preferred Time
+                  </label>
+                  <input
+                    id="legal-time"
+                    type="text"
+                    className="input"
+                    value={preferredTime}
+                    onChange={(e) => setPreferredTime(e.target.value)}
+                  />
+                </div>
+              </>
+            )}
 
             <div>
               <label className="field-label" htmlFor="legal-note">

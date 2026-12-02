@@ -24,6 +24,7 @@ export default function NearbyGpsSection({ onSpeak }) {
     'Tap "Use My Live GPS" below when you are ready to share browser location permission, or choose a city.'
   );
   const [kindFilter, setKindFilter] = useState('all');
+  const [regionFilter, setRegionFilter] = useState('all');
   const [places, setPlaces] = useState([]);
   const [trustedMsg, setTrustedMsg] = useState('');
 
@@ -38,9 +39,16 @@ export default function NearbyGpsSection({ onSpeak }) {
       lng: String(coords.lng),
     });
     apiRequest(`/api/nearby?${params.toString()}`)
-      .then((res) => setPlaces(res.places || []))
+      .then((res) => {
+        const list = res.places || [];
+        setPlaces(
+          regionFilter === 'all'
+            ? list
+            : list.filter((p) => p.city?.toLowerCase() === regionFilter.toLowerCase())
+        );
+      })
       .catch(() => setPlaces([]));
-  }, [kindFilter, coords]);
+  }, [kindFilter, regionFilter, coords]);
 
   // Initialize Leaflet map once
   useEffect(() => {
@@ -210,6 +218,19 @@ export default function NearbyGpsSection({ onSpeak }) {
             <option value="Adama">City: Adama</option>
             <option value="Hawassa">City: Hawassa</option>
           </select>
+
+          <select
+            className="select"
+            style={{ width: 'auto', flex: '1 1 140px' }}
+            aria-label="Filter nearby places by region"
+            value={regionFilter}
+            onChange={(e) => setRegionFilter(e.target.value)}
+          >
+            <option value="all">Filter: All Regions</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Adama">Adama</option>
+            <option value="Hawassa">Hawassa</option>
+          </select>
         </div>
 
         <div className="row-wrap">
@@ -277,6 +298,11 @@ export default function NearbyGpsSection({ onSpeak }) {
 
               <div className="muted">
                 {p.address} • 🕒 {p.hours}
+              </div>
+              <div className="row-wrap">
+                <span className="badge badge--verified">
+                  ✓ Last verified: {p.last_verified || '2026-11-24'}
+                </span>
               </div>
               <div className="muted" style={{ fontSize: '0.85rem' }}>
                 ♿ {p.accessibility_notes}

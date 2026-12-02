@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { SYNTHETIC_SERVICES } from '../data/syntheticData';
 
 const NEED_OPTIONS = [
@@ -13,11 +12,9 @@ const NEED_OPTIONS = [
 ];
 
 export default function ServiceFinder() {
-  const { t, i18n } = useTranslation();
-  const lang = ['am', 'om', 'ti', 'en'].includes(i18n.language) ? i18n.language : 'am';
+  const { t } = useTranslation();
 
   const [services, setServices] = useState(SYNTHETIC_SERVICES);
-  const [snippets, setSnippets] = useState([]);
   const [needFilter, setNeedFilter] = useState('all');
   const [regionFilter, setRegionFilter] = useState('all');
   const [dataSourceLabel, setDataSourceLabel] = useState(t('services.offlineReady'));
@@ -25,28 +22,55 @@ export default function ServiceFinder() {
   useEffect(() => {
     let active = true;
     async function loadDirectory() {
-      if (!isSupabaseConfigured || !supabase) {
-        setDataSourceLabel(t('services.offlineReady'));
-        return;
-      }
-
       try {
-        const [{ data: svcData, error: svcErr }, { data: snipData }] = await Promise.all([
-          supabase.from('services').select('*').order('last_verified', { ascending: false }),
-          supabase.from('content_snippets').select('*').eq('lang', lang),
+        const [provRes, nearRes] = await Promise.all([
+          fetch('/api/providers'),
+          fetch('/api/nearby'),
         ]);
-
         if (!active) return;
 
-        if (!svcErr && Array.isArray(svcData) && svcData.length > 0) {
-          setServices(svcData);
-          setDataSourceLabel(
-            navigator.onLine ? 'Live Supabase directory (SW offline-cached)' : t('services.offlineReady')
-          );
+        const mapped = [...SYNTHETIC_SERVICES];
+        if (provRes.ok) {
+          const provJson = await provRes.json();
+          for (const p of provJson.providers || []) {
+            mapped.push({
+              id: `prov-${p.id}`,
+              name: p.name,
+              need: p.category === 'legal' ? 'legal_aid' : 'one_stop',
+              region: p.city,
+              phone: p.phone,
+              hours: p.fees,
+              description: p.bio,
+              last_verified: p.verifiedAt || '2026-11-24',
+            });
+          }
         }
-        if (Array.isArray(snipData)) {
-          setSnippets(snipData);
+        if (nearRes.ok) {
+          const nearJson = await nearRes.json();
+          for (const n of nearJson.places || []) {
+            mapped.push({
+              id: `near-${n.id}`,
+              name: n.name,
+              need:
+                n.kind === 'hospital'
+                  ? 'health'
+                  : n.kind === 'shelter'
+                    ? 'shelter'
+                    : n.kind === 'legal_aid'
+                      ? 'legal_aid'
+                      : 'one_stop',
+              region: n.city,
+              phone: n.phone,
+              hours: n.hours,
+              description: `${n.address} — ${n.accessibility_notes}`,
+              last_verified: n.last_verified || '2026-11-24',
+            });
+          }
         }
+        setServices(mapped);
+        setDataSourceLabel(
+          navigator.onLine ? 'Live directory (SW offline-cached)' : t('services.offlineReady')
+        );
       } catch {
         if (active) setDataSourceLabel(t('services.offlineReady'));
       }
@@ -55,7 +79,7 @@ export default function ServiceFinder() {
     return () => {
       active = false;
     };
-  }, [lang, t]);
+  }, [t]);
 
   const regions = useMemo(() => {
     const unique = Array.from(new Set(services.map((s) => s.region))).sort();
@@ -79,14 +103,6 @@ export default function ServiceFinder() {
           </h2>
           <span className="badge badge--verified">📶 {dataSourceLabel}</span>
         </div>
-
-        {snippets.length > 0 && (
-          <div className="calm-note">
-            <span>
-              <strong>{snippets[0].title}:</strong> {snippets[0].body}
-            </span>
-          </div>
-        )}
 
         <div className="stack-sm">
           <span className="field-label">{t('services.needFilter')}</span>

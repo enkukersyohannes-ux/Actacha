@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 const SAFE_DAYS = [
   { id: 'today_tomorrow', label: 'Today / Tomorrow' },
@@ -46,23 +45,29 @@ export default function CallbackScheduler() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    const anonRef = createAnonRef();
+    let anonRef = createAnonRef();
+    let savedVia = 'Offline anonymous confirmation (no name stored)';
 
-    const payload = {
-      anon_ref: anonRef,
-      safe_day: safeDay,
-      safe_window: safeWindow,
-      contact_method: contactMethod,
-      language: lang,
-      safe_note: safeNote.trim().slice(0, 120) || null,
-    };
-
-    let savedVia = 'Demo local confirmation (Supabase offline/unconfigured)';
-    if (isSupabaseConfigured && supabase && navigator.onLine) {
-      // Write-only insert (no .select()) matching strict insert-only RLS policy
-      const { error } = await supabase.from('callback_requests').insert([payload]);
-      if (!error) {
-        savedVia = 'Saved anonymously to Supabase (RLS insert-only)';
+    if (navigator.onLine) {
+      try {
+        const res = await fetch('/api/safe/callbacks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            safeDay,
+            safeWindow,
+            contactMethod,
+            language: lang,
+            safeNote: safeNote.trim().slice(0, 120) || null,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.anonRef) anonRef = data.anonRef;
+          savedVia = 'Saved anonymously on server (no name or account linked)';
+        }
+      } catch {
+        // Keep offline confirmation
       }
     }
 

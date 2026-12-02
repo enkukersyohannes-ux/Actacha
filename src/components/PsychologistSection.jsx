@@ -14,12 +14,16 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
   const [chatInput, setChatInput] = useState('');
 
   const [reqTarget, setReqTarget] = useState(null); // { provider, type }
+  const [cityFilter, setCityFilter] = useState('all');
   const [preferredTime, setPreferredTime] = useState('Tomorrow Morning (09:00–12:00)');
+  const [safeDay, setSafeDay] = useState('today_tomorrow');
+  const [safeWindow, setSafeWindow] = useState('09:00-12:00');
+  const [safeMethod, setSafeMethod] = useState('missed_call_ping');
   const [reqNote, setReqNote] = useState('');
 
   useEffect(() => {
     Promise.all([
-      apiRequest(`/api/providers?category=psychologist&subType=${subType}`),
+      apiRequest(`/api/providers?category=psychologist&subType=${subType}&city=${cityFilter}`),
       apiRequest('/api/requests'),
     ])
       .then(([provRes, reqRes]) => {
@@ -32,7 +36,7 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
         setStatusMsg('Could not load directory right now.');
       })
       .finally(() => setLoading(false));
-  }, [subType]);
+  }, [subType, cityFilter]);
 
   const openChat = async (provider) => {
     setChatProvider(provider);
@@ -64,6 +68,28 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
     e.preventDefault();
     if (!reqTarget) return;
     try {
+      if (reqTarget.type === 'callback') {
+        const res = await fetch('/api/safe/callbacks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            providerId: reqTarget.provider.id,
+            safeDay,
+            safeWindow,
+            contactMethod: safeMethod,
+            safeNote: reqNote.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Could not save safe callback.');
+        setStatusMsg(
+          `Anonymous safe callback saved (${data.anonRef}) for ${safeDay} ${safeWindow} via ${safeMethod}. No name was stored.`
+        );
+        setReqTarget(null);
+        setReqNote('');
+        return;
+      }
+
       const res = await apiRequest('/api/requests', {
         method: 'POST',
         body: JSON.stringify({
@@ -133,6 +159,18 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
             {tab.label}
           </button>
         ))}
+        <select
+          className="select"
+          style={{ width: 'auto', flex: '1 1 130px' }}
+          aria-label="Filter by region"
+          value={cityFilter}
+          onChange={(e) => setCityFilter(e.target.value)}
+        >
+          <option value="all">All Regions</option>
+          <option value="Addis Ababa">Addis Ababa</option>
+          <option value="Adama">Adama</option>
+          <option value="Hawassa">Hawassa</option>
+        </select>
       </section>
 
       {statusMsg && (
@@ -158,6 +196,7 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
               <span className="badge">📍 {p.city}</span>
               <span className="badge">🗣️ {p.languages.join(', ').toUpperCase()}</span>
               <span className="badge">💳 {p.fees}</span>
+              <span className="badge badge--verified">✓ Last verified: {p.verifiedAt}</span>
             </div>
 
             <p className="muted" style={{ margin: 0 }}>
@@ -278,21 +317,76 @@ export default function PsychologistSection({ onOpenSos, onSpeak }) {
               {reqTarget.provider.name}
             </h3>
 
-            <div>
-              <label className="field-label" htmlFor="psy-time">
-                Preferred Day & Time
-              </label>
-              <select
-                id="psy-time"
-                className="select"
-                value={preferredTime}
-                onChange={(e) => setPreferredTime(e.target.value)}
-              >
-                <option value="Today Afternoon (14:00–17:00)">Today Afternoon (14:00–17:00)</option>
-                <option value="Tomorrow Morning (09:00–12:00)">Tomorrow Morning (09:00–12:00)</option>
-                <option value="Tomorrow Evening (18:00–20:00)">Tomorrow Evening (18:00–20:00)</option>
-              </select>
-            </div>
+            {reqTarget.type === 'callback' ? (
+              <>
+                <p className="muted" style={{ margin: 0 }}>
+                  Stored with an anonymous ID only (no name or account link).
+                </p>
+                <div>
+                  <label className="field-label" htmlFor="psy-safe-day">
+                    Safe Day Window
+                  </label>
+                  <select
+                    id="psy-safe-day"
+                    className="select"
+                    value={safeDay}
+                    onChange={(e) => setSafeDay(e.target.value)}
+                  >
+                    <option value="today_tomorrow">Today / Tomorrow</option>
+                    <option value="weekdays">Weekdays (Mon–Fri)</option>
+                    <option value="weekend">Weekend (Sat–Sun)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="psy-safe-window">
+                    Safe Time Window
+                  </label>
+                  <select
+                    id="psy-safe-window"
+                    className="select"
+                    value={safeWindow}
+                    onChange={(e) => setSafeWindow(e.target.value)}
+                  >
+                    <option value="09:00-12:00">Morning (09:00–12:00)</option>
+                    <option value="12:00-15:00">Midday (12:00–15:00)</option>
+                    <option value="15:00-18:00">Afternoon (15:00–18:00)</option>
+                    <option value="18:00-20:00">Evening (18:00–20:00)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="psy-safe-method">
+                    Safe Contact Method
+                  </label>
+                  <select
+                    id="psy-safe-method"
+                    className="select"
+                    value={safeMethod}
+                    onChange={(e) => setSafeMethod(e.target.value)}
+                  >
+                    <option value="missed_call_ping">🔔 Missed-call ping only</option>
+                    <option value="voice_call">📞 Neutral voice check-in</option>
+                    <option value="trusted_friend_code">🤝 Trusted contact code word</option>
+                    <option value="ussd_alert">📱 USSD callback prompt</option>
+                  </select>
+                </div>
+              </>
+            ) : (
+              <div>
+                <label className="field-label" htmlFor="psy-time">
+                  Preferred Day & Time
+                </label>
+                <select
+                  id="psy-time"
+                  className="select"
+                  value={preferredTime}
+                  onChange={(e) => setPreferredTime(e.target.value)}
+                >
+                  <option value="Today Afternoon (14:00–17:00)">Today Afternoon (14:00–17:00)</option>
+                  <option value="Tomorrow Morning (09:00–12:00)">Tomorrow Morning (09:00–12:00)</option>
+                  <option value="Tomorrow Evening (18:00–20:00)">Tomorrow Evening (18:00–20:00)</option>
+                </select>
+              </div>
+            )}
 
             <div>
               <label className="field-label" htmlFor="psy-note">
