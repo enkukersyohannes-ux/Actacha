@@ -6,6 +6,7 @@ import cors from 'cors';
 import { getDbEngine, initDb } from './db.js';
 import authRoutes from './routes/auth.js';
 import providerRoutes from './routes/providers.js';
+import nearbyRoutes from './routes/nearby.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
@@ -57,6 +58,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api', providerRoutes);
+app.use('/api', nearbyRoutes);
 
 // Serve built Vite PWA static files when present
 const distDir = path.resolve(process.cwd(), 'dist');

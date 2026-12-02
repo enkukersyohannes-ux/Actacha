@@ -10,6 +10,7 @@ import CalculatorTool from './components/CalculatorTool';
 import SettingsPanel from './components/SettingsPanel';
 import PsychologistSection from './components/PsychologistSection';
 import LegalHelpSection from './components/LegalHelpSection';
+import NearbyGpsSection from './components/NearbyGpsSection';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -206,6 +207,9 @@ export default function App() {
               }
               if (tab === 'legal') {
                 return <LegalHelpSection onSpeak={handleSpeak} />;
+              }
+              if (tab === 'nearby') {
+                return <NearbyGpsSection onSpeak={handleSpeak} />;
               }
               if (tab === 'calculator') {
                 return <CalculatorTool onHaptic={() => triggerHaptic(prefs.haptics, [20])} />;
