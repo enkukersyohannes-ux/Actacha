@@ -14,3 +14,9 @@ services:
         sync: false
       - key: TRUST_PROXY
         value: "1"
+      - key: LLM_PROVIDER
+        value: claude
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

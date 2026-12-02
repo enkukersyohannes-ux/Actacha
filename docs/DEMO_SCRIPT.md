@@ -1,45 +1,38 @@
-# Meskerem — 5-Minute Live Pitch Demo Script
+# Enat + Safe Space — 5-Minute Live Pitch Demo Script
 
 **Total time:** 5:00  
-**Demo rule:** Remind judges up front that everything shown uses **synthetic demo data only**.
+**Demo notice:** Open by noting all providers, rates, and records are **synthetic demo data only**.
 
 ---
 
-## 0:00 – 0:45 | 1. The Disguise (Normal Calculator)
-- Open the PWA on a mobile viewport (installed as **"Simple Calc"**).
-- Point out the neutral icon, neutral tab title (`Simple Calc`), and lack of any notifications.
-- Perform a real calculation: tap `2` `+` `3` `=` → `5`, then `C`.
-- **Narration:** *"If someone picks up her phone, Meskerem looks and works like an everyday calculator."*
+## 0:00 – 0:45 | 1. Weather Landing Page & Accessibility
+- Open **Enat** on mobile view: show the warm greeting, live **Open-Meteo** current weather, 12-hour forecast, 5-day forecast, and city search.
+- Tap **Read Screen** to hear live Amharic/English Web Speech TTS.
 
-## 0:45 – 1:15 | 2. Secret Unlock
-- Enter `1` `2` `+` `3` `4` `=` .
-- Point out the `"Demo mode: synthetic data only"` banner, the calming `"You can stop any time"` header, and the in-memory session (zero browser history entries).
-- Switch the top-right language dropdown between **አማርኛ**, **Afaan Oromoo**, **ትግርኛ**, and **English**.
+## 0:45 – 1:25 | 2. Registration, Screen-Reader Onboarding & Login
+- Tap **Register / Login** → show full name, phone/email, password, Amharic/English selector, and **"I use a screen reader (TalkBack / VoiceOver)"**.
+- Check the screen-reader box and create account (or log in) to show **Accessibility Mode** activating automatically.
 
-## 1:15 – 2:15 | 3. Amharic Guide (AI Assistant + Safety Guardrails)
-- Stay in **Amharic** (or switch briefly to English for judges to follow).
-- Tap the icon option **"Medical care within 72 hours"** (`በ72 ሰዓት ውስጥ የሕክምና እርዳታ`).
-- Highlight the response: calm, non-blaming guidance explaining free PEP and emergency care within 72 hours **without requiring a police report**.
-- Type `"I am in immediate danger right now"` to trigger the **emergency guardrail**: **Police `991`** and **National GBV Helpline `7711`** appear at the top immediately.
-- Mention the server-side `guide` Edge Function (`LLM_PROVIDER` adapter supporting Claude or Gemini) + offline scripted fallback.
+## 1:25 – 2:10 | 3. Enat Accessible Dashboard, GPS, Loan & Calculator
+- Highlight the bright `48px+` cards (Weather, Psychologist, Legal Help, Nearby GPS, Enat Loan, Calculator, Settings), dark/high-contrast toggles, and persistent red **SOS** button.
+- Briefly show **Nearby GPS** (`Leaflet + OpenStreetMap`, Voice Directions, and `Last verified` dates) or **Enat Loan** (placeholder rates reusing the calculator math).
+- Open **Calculator**: run `2` `+` `3` `=` → `5` to prove it works normally.
 
-## 2:15 – 3:15 | 4. On-Device Evidence Vault
-- Tap **Vault** (`ካዝና`) in the bottom bar.
-- Enter a demo passphrase (e.g. `demo1234`) to derive an `AES-GCM` key via `PBKDF2`.
-- Add a dated synthetic note (e.g. `"Synthetic incident log — Tuesday morning"`).
-- Point out the **timestamp** and **SHA-256 hash** proving record integrity, encrypted strictly inside IndexedDB on the device.
-- Tap **"Share with a service"** to show the **explicit consent modal** (nothing leaves automatically), then cancel—or export the consented JSON packet—and show the **"Erase everything"** button.
+## 2:10 – 2:30 | 4. Secret Code Entry (`12+34=`)
+- Enter `1` `2` `+` `3` `4` `=` inside the Calculator tool.
+- Safe Space opens purely in memory (zero browser history traces, `"Demo mode: synthetic data only"` banner).
 
-## 3:15 – 4:00 | 5. Safe-Time Callback & Service Finder
-- Tap **Callback** (`ጥሪ ቀጠሮ`): pick a safe day, time window, and *"Missed-call ping only"* → submit to generate an anonymous `MSK-XXXX` reference (zero real names or numbers; RLS insert-only).
-- Tap **Services** (`አገልግሎቶች`): filter by `One-Stop Centre` and `Addis Ababa`, highlighting the **`Last verified`** date and the **`Cached offline for low connectivity`** badge.
+## 2:30 – 3:15 | 5. Amharic Guide (AI + Safety Guardrails)
+- Tap **Medical care within 72 hours** (`በ72 ሰዓት ውስጥ የሕክምና እርዳታ`) to show calm, non-blaming guidance explaining free PEP care without needing a police report.
+- Type `"immediate danger"` to show **Police `991`** and **Helpline `7711`** elevating immediately at the top, plus direct links to Enat's Psychologist, Nearby GPS, and Legal Help sections.
 
-## 4:00 – 4:40 | 6. USSD Simulation (`*123#`)
-- Tap **USSD** (`*123#`).
-- Highlight the **"Simulated — No live carrier / No phone numbers stored"** badge.
-- Tap **Dial `*123#`**, reply `1` (Amharic) → `1` (Info) → `1` (72h Medical Care) to show the `CON` / `END` feature-phone menu driven by the `ussd` Edge Function.
+## 3:15 – 4:00 | 6. On-Device Evidence Vault & Safe-Time Callback
+- Open **Vault**: unlock with a passphrase (`PBKDF2` + `AES-GCM` in IndexedDB), save a dated note, point out the **SHA-256** integrity hash and timestamp, open **"Share with a service"** consent modal (nothing auto-uploads), and highlight **Erase everything**.
+- Open **Callback** (or show *"Request Callback"* on Psychologist/Legal): choose safe day, safe time window, and *"Missed-call ping only"* → returns anonymous `MSK-XXXX` ID with zero name/user link.
 
-## 4:40 – 5:00 | 7. Panic Exit
-- Tap the red **Quick Exit** button (or double-tap the top-left corner / shake the phone).
-- The app snaps back to `Simple Calc` showing `0` in under a second, wiping all in-memory state and vault keys.
-- **Closing line:** *"Nothing is forced, nothing leaks, and she stays in control at every step."*
+## 4:00 – 4:35 | 7. Simulated USSD (`*123#`)
+- Open **USSD** (`Simulated`): dial `*123#`, select `1` (Amharic) → `1` (Info) → `1` (72h Medical Care) to show `CON` / `END` feature-phone support with zero phone number storage.
+
+## 4:35 – 5:00 | 8. Panic Exit
+- Tap **Quick Exit** (or double-tap top-left corner / shake phone).
+- Safe Space clears all in-memory state, locks the Vault, and snaps **instantly back to the Weather landing page**.

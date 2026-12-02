@@ -1,43 +1,40 @@
 # Safety & Privacy Architecture — Judging Criteria Mapping
 
-**Track 01: Reporting GBV & Accessing Support (Ethiopia) — BRUH-Enat Women's Tech Innovation Hackathon 2026**
-
-All features use **synthetic/fictional data only** and adhere strictly to Do No Harm principles.
+**BRUH-Enat Women's Tech Innovation Hackathon 2026 — Track 01: Reporting GBV & Accessing Support**
 
 ---
 
 ## 1. Safety & Privacy (30%)
 
-| Requirement | Implementation in Meskerem |
+| Requirement | Implementation in Enat + Safe Space |
 | :--- | :--- |
-| **Plausible deniability** | App installs as `"Simple Calc"` (`manifest.webmanifest`, `<title>`, neutral icons). Calculator performs real math (`2+3=5`); only `12+34=` unlocks the companion. |
-| **Panic exit & zero traces** | Instant exit via **Quick Exit** button, **top-left corner double-tap**, **device shake (`devicemotion`)**, or **2-minute inactivity auto-lock**. Uses React in-memory state (`sessionEpoch`) instead of `react-router`, leaving zero browser history entries and zero `localStorage`/`sessionStorage` footprints. |
-| **On-device encrypted vault** | Notes, photos, and voice recordings are encrypted in IndexedDB (`idb`) using native **Web Crypto `PBKDF2` + `AES-GCM`** (`src/lib/crypto.js`). Every record receives a **SHA-256** integrity digest and timestamp. |
-| **Explicit consent & wipe** | Zero background uploads or auto-reporting. Sharing requires confirming an explicit consent modal; **"Erase everything"** wipes IndexedDB completely. |
-| **Audit-free backend & RLS** | Supabase `callback_requests` uses anonymous reference IDs (`MSK-XXXX`), stores `requested_date` (day-level, not microsecond logs), and enforces an **insert-only RLS policy** for `anon` (`SELECT`/`UPDATE`/`DELETE` blocked). |
-| **No revealing communications** | Zero push notifications, SMS, emails, analytics, or external font/tracker requests. |
+| **Hidden entry & separation** | Safe Space is NOT on the dashboard; only entering `12+34=` inside `CalculatorTool` opens it. Safe Space endpoints (`/api/safe/*`) never read `req.auth` or link to `users`. |
+| **Panic exit & zero traces** | Quick Exit button, top-left corner double-tap, `devicemotion` shake, and 2-minute inactivity auto-lock wipe in-memory state (`safeSpaceEpoch`), lock the Vault, and jump directly to the public Weather landing page. Zero `react-router` history, zero `localStorage`/`sessionStorage`, zero trackers inside Safe Space. |
+| **On-device AES-GCM vault** | Notes, photos, and voice notes are stored in IndexedDB (`idb`) encrypted via native Web Crypto `PBKDF2` + `AES-GCM` (`src/lib/crypto.js`) with `SHA-256` integrity hashes and timestamps. |
+| **Explicit consent & wipe** | Sharing requires confirming an explicit consent dialog; **Erase everything** wipes IndexedDB completely. |
+| **Anonymous safe callbacks** | `safe_callbacks` stores only `anon_ref` (`MSK-XXXX`), safe day/time window, and safe contact method — zero names, phone numbers, or user IDs, with no public read endpoint. |
+| **Hardened auth on Enat core** | `bcryptjs` password hashing, `httpOnly` JWT cookies, HTTPS enforcement, `helmet` CSP, and `express-rate-limit` on `/api/auth/login` and `/api/auth/reset-password`. |
 
 ---
 
 ## 2. Impact (25%)
 
-- **Time-critical healthcare clarity:** Highlights 72-hour window for HIV PEP and emergency care **without requiring a police report**.
-- **Crisis-first AI guardrails:** Both the `guide` Supabase Edge Function and client fallback detect immediate danger/self-harm cues and display **Police `991`** and **National GBV Helpline `7711`** first.
-- **Trauma-informed UX:** Calm neutral stone/sage colours, zero blaming copy, constant *"You can stop any time"* reassurance, and safe-time callback windows so outreach never happens when an abuser may be nearby.
+- **72-hour medical clarity & emergency first:** Amharic Guide highlights free 72-hour PEP & emergency care without a police report, and elevates **Police `991`** / **Helpline `7711`** first on danger or self-harm cues.
+- **Everyday utility + crisis readiness:** Weather, Enat Loan, Psychologist chat, Legal Aid, and GPS services make Enat genuinely useful every day while preserving discreet access to Safe Space.
+- **Persistent SOS & safe-time callbacks:** One-tap red SOS modal (`991`, `7711`, SMS/WhatsApp live GPS) plus safe-time callback windows protect survivors when an abuser shares a household.
 
 ---
 
 ## 3. Feasibility & Inclusion (25%)
 
-- **Ethiopian languages first:** Defaults to **Amharic (`am`)**, with instant switching to **Afaan Oromoo (`om`)**, **Tigrinya (`ti`)**, and **English (`en`)** using self-hosted `Noto Sans Ethiopic` `.woff2` fonts.
-- **Low-literacy & accessibility support:** Large `48px+` touch targets, icon + short-label chips, and optional Web Speech API voice input/read-aloud with graceful fallback.
-- **Low-bandwidth & offline resilience:** Single static PWA precached by Workbox (`sw.js`), runtime caching for verified services, and offline scripted AI answers so support still works on intermittent 2G/3G connections.
-- **Feature-phone inclusion:** `*123#` simulated USSD menu demonstrates how identical info, service lookup, and safe callbacks work without a smartphone or mobile data.
+- **Blind & low-vision first:** Pinch-to-zoom enabled, semantic landmarks, `48px+` touch targets, `:focus-visible` outlines, Amharic/English Web Speech TTS + voice commands, Large Text, High Contrast, Dark Mode, Haptics, and simplified **Accessibility Mode** offered during onboarding.
+- **Multilingual & low-bandwidth:** Amharic & English across Enat + Afaan Oromoo & Tigrinya in Safe Space, self-hosted `Noto Sans Ethiopic` fonts, Workbox offline shell/directory caching, and 5 scripted offline guide fallbacks.
+- **Feature-phone pathway:** Simulated `*123#` USSD (`CON`/`END`) demonstrates non-smartphone access without storing phone numbers.
 
 ---
 
 ## 4. Innovation (20%)
 
-- **Dual-channel architecture (Stealth PWA + USSD Aggregator Edge Function):** Bridges smartphone stealth privacy and feature-phone USSD (`CON`/`END`) on one lightweight Supabase + Render static stack.
-- **Zero-trust client AI proxy:** LLM API keys (`ANTHROPIC_API_KEY` / `GEMINI_API_KEY`) stay strictly inside Supabase Edge Function secrets behind a single-file `LLM_PROVIDER` adapter (`supabase/functions/guide/adapter.ts`), with deterministic fallback scenarios ensuring 100% live reliability.
-- **Client-side cryptographic integrity:** Combines `AES-GCM` privacy with `SHA-256` timestamps so survivors control when—and if—evidence is ever shared.
+- **Dual-layer safety inside an accessible women's super-app:** Combines a bright, daily-use Weather/Loan/Legal/GPS PWA with a zero-trace Safe Space behind a standard calculator tool.
+- **Single-file server LLM adapter:** `server/lib/llmAdapter.js` switches between Claude and Gemini via `LLM_PROVIDER` with keys strictly server-side and automatic scripted failover.
+- **Voice-guided GPS + client-side cryptographic evidence:** Pairs spoken compass directions for blind users with `AES-GCM` + `SHA-256` survivor-owned evidence records.
