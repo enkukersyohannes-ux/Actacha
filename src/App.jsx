@@ -8,6 +8,8 @@ import AuthScreen from './components/AuthScreen';
 import DashboardShell from './components/DashboardShell';
 import CalculatorTool from './components/CalculatorTool';
 import SettingsPanel from './components/SettingsPanel';
+import PsychologistSection from './components/PsychologistSection';
+import LegalHelpSection from './components/LegalHelpSection';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -198,6 +200,12 @@ export default function App() {
             renderScreen={(tab) => {
               if (tab === 'weather') {
                 return <WeatherView userName={user.fullName} onSpeak={handleSpeak} />;
+              }
+              if (tab === 'psychologist') {
+                return <PsychologistSection onOpenSos={handleOpenSos} onSpeak={handleSpeak} />;
+              }
+              if (tab === 'legal') {
+                return <LegalHelpSection onSpeak={handleSpeak} />;
               }
               if (tab === 'calculator') {
                 return <CalculatorTool onHaptic={() => triggerHaptic(prefs.haptics, [20])} />;
