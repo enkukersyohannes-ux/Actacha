@@ -11,6 +11,7 @@ import SettingsPanel from './components/SettingsPanel';
 import PsychologistSection from './components/PsychologistSection';
 import LegalHelpSection from './components/LegalHelpSection';
 import NearbyGpsSection from './components/NearbyGpsSection';
+import EnatLoanSection from './components/EnatLoanSection';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -210,6 +211,9 @@ export default function App() {
               }
               if (tab === 'nearby') {
                 return <NearbyGpsSection onSpeak={handleSpeak} />;
+              }
+              if (tab === 'loan') {
+                return <EnatLoanSection user={user} onSpeak={handleSpeak} />;
               }
               if (tab === 'calculator') {
                 return <CalculatorTool onHaptic={() => triggerHaptic(prefs.haptics, [20])} />;
