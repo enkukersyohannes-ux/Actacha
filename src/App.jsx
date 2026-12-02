@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { apiRequest } from './lib/api';
 import { speakText } from './lib/speech';
 import { triggerHaptic } from './lib/accessibility';
+import LandingPage from './components/LandingPage';
 import WeatherView from './components/WeatherView';
 import AuthScreen from './components/AuthScreen';
 import DashboardShell from './components/DashboardShell';
@@ -23,7 +24,7 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const [user, setUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState(null); // null | 'login' | 'register'
   const [activeTab, setActiveTab] = useState('home');
   const [sosOpen, setSosOpen] = useState(false);
   const [sosLinkMsg, setSosLinkMsg] = useState('');
@@ -41,7 +42,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    document.title = 'Enat';
+    document.title = 'Enat • እናት';
     apiRequest('/api/auth/me')
       .then((res) => {
         if (res?.user) {
@@ -57,13 +58,10 @@ export default function App() {
           i18n.changeLanguage(res.user.preferredLanguage || 'en');
         }
       })
-      .catch(() => {
-        // Not signed in -> stay on public Weather landing page
-      })
+      .catch(() => {})
       .finally(() => setAuthChecked(true));
   }, [i18n]);
 
-  // Apply theme & accessibility attributes to root HTML element
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', prefs.darkMode ? 'dark' : 'light');
@@ -76,7 +74,8 @@ export default function App() {
   const handleAuthSuccess = useCallback(
     (loggedInUser) => {
       setUser(loggedInUser);
-      setShowAuth(false);
+      setAuthMode(null);
+      setPanicLanding(false);
       setActiveTab('home');
       const nextPrefs = {
         preferredLanguage: loggedInUser.preferredLanguage || 'en',
@@ -103,7 +102,7 @@ export default function App() {
         });
         if (res?.user) setUser(res.user);
       } catch {
-        // Keep local preference state even if briefly offline
+        // Keep local preference state if briefly offline
       }
     }
   };
@@ -116,7 +115,7 @@ export default function App() {
     }
     setUser(null);
     setActiveTab('home');
-    setShowAuth(false);
+    setAuthMode(null);
   };
 
   const handleSpeak = (text) => {
@@ -150,23 +149,65 @@ export default function App() {
     );
   };
 
-  const sosLinks = sosLinkMsg.includes('|') ? sosLinkMsg.split('|') : null;
-
   const handleOpenSafeSpace = useCallback(() => {
     setSafeSpaceEpoch((n) => n + 1);
     setSafeSpaceOpen(true);
     setPanicLanding(false);
   }, []);
 
-  // Panic exit clears all in-memory Safe Space state, locks Vault, and returns instantly to Weather landing
   const handleSafeSpacePanicExit = useCallback(() => {
     setSafeSpaceOpen(false);
     setSafeSpaceEpoch((n) => n + 1);
-    setShowAuth(false);
+    setAuthMode(null);
     setActiveTab('home');
     setPanicLanding(true);
-    document.title = 'Enat';
+    document.title = 'Enat • እናት';
   }, []);
+
+  const sosLinks = sosLinkMsg.includes('|') ? sosLinkMsg.split('|') : null;
+
+  const sosModal = sosOpen && (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+      <div className="modal-card stack-md">
+        <h2 id="sos-title" className="card-title" style={{ color: 'var(--sos)' }}>
+          🚨 {t('sos.title')}
+        </h2>
+        <p className="muted" style={{ margin: 0 }}>
+          {t('sos.body')}
+        </p>
+        <a className="btn btn--danger" href="tel:991">
+          🚔 {t('sos.police')}
+        </a>
+        <a className="btn btn--danger" href="tel:7711">
+          📞 {t('sos.helpline')}
+        </a>
+        <button type="button" className="btn btn--secondary" onClick={handleShareSosLocation}>
+          📍 {t('sos.shareGps')}
+        </button>
+
+        {sosLinks && (
+          <div className="row-wrap">
+            <a className="btn btn--outline" href={sosLinks[0]}>
+              💬 Send SMS
+            </a>
+            <a
+              className="btn btn--outline"
+              href={sosLinks[1]}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💚 Send WhatsApp
+            </a>
+          </div>
+        )}
+        {sosLinkMsg && !sosLinks && <div className="alert alert--info">{sosLinkMsg}</div>}
+
+        <button type="button" className="btn btn--outline" onClick={() => setSosOpen(false)}>
+          {t('sos.close')}
+        </button>
+      </div>
+    </div>
+  );
 
   if (safeSpaceOpen) {
     return (
@@ -196,65 +237,98 @@ export default function App() {
     );
   }
 
+  // Public Enat Plus-inspired Landing Page (when logged out, or right after Panic Exit)
+  if (!authChecked) {
+    return (
+      <div className="app-frame" style={{ padding: 24 }}>
+        <div className="card">Loading Enat • እናት...</div>
+      </div>
+    );
+  }
+
+  if ((!user || panicLanding) && !authMode) {
+    return (
+      <>
+        <a href="#main-content" className="skip-link">
+          {t('a11y.skipToMain')}
+        </a>
+        <LandingPage
+          user={panicLanding ? null : user}
+          onGetStarted={() => {
+            setPanicLanding(false);
+            setAuthMode('register');
+          }}
+          onSignIn={() => {
+            setPanicLanding(false);
+            if (user) {
+              setAuthMode(null);
+            } else {
+              setAuthMode('login');
+            }
+          }}
+          onOpenDashboard={() => setPanicLanding(false)}
+          onSpeak={handleSpeak}
+          onOpenSos={handleOpenSos}
+        />
+        {sosModal}
+      </>
+    );
+  }
+
   return (
     <div className="app-frame">
       <a href="#main-content" className="skip-link">
         {t('a11y.skipToMain')}
       </a>
 
-      <div className="demo-strip" role="note">
-        {t('demoNotice')}
+      <div className="ethiopia-ribbon">
+        <span className="ribbon-pill">DEMO</span>
+        <span>{t('demoNotice')}</span>
       </div>
 
-      <header className="top-header">
-        <div className="brand-wrap">
-          <span className="brand-logo" aria-hidden="true">
-            እ
-          </span>
-          <div>
-            <h1 className="brand-name">{t('appName')}</h1>
-            <span className="muted" style={{ fontSize: '0.75rem' }}>
-              {t('tagline')}
+      <header className="site-header">
+        <div className="header-inner" style={{ padding: '10px 14px' }}>
+          <div className="brand-wrap">
+            <span className="brand-logo" aria-hidden="true">
+              እ
             </span>
+            <div>
+              <div className="brand-title-row">
+                <h1 className="brand-name">{t('appName')}</h1>
+                <span className="bilingual-tag">Enat • እናት</span>
+              </div>
+              <span className="muted" style={{ fontSize: '0.72rem' }}>
+                {t('tagline')}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="header-actions">
-          <select
-            className="select"
-            style={{ width: 'auto', minHeight: 48, padding: '6px 10px' }}
-            aria-label="Language"
-            value={i18n.language}
-            onChange={(e) => {
-              const lang = e.target.value;
-              i18n.changeLanguage(lang);
-              handleUpdatePrefs({ preferredLanguage: lang });
-            }}
-          >
-            <option value="en">English</option>
-            <option value="am">አማርኛ</option>
-          </select>
+          <div className="header-actions">
+            <select
+              className="select"
+              style={{ width: 'auto', minHeight: 48, padding: '6px 10px' }}
+              aria-label="Language"
+              value={i18n.language}
+              onChange={(e) => {
+                const lang = e.target.value;
+                i18n.changeLanguage(lang);
+                handleUpdatePrefs({ preferredLanguage: lang });
+              }}
+            >
+              <option value="en">English</option>
+              <option value="am">አማርኛ</option>
+            </select>
 
-          <button type="button" className="sos-btn" onClick={handleOpenSos}>
-            <span aria-hidden="true">🚨</span>
-            <span>{t('sos.button')}</span>
-          </button>
+            <button type="button" className="sos-btn" onClick={handleOpenSos}>
+              <span aria-hidden="true">🚨</span>
+              <span>{t('sos.button')}</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <main id="main-content" className="main-area" tabIndex={-1}>
-        {!authChecked ? (
-          <div className="card">Loading Enat...</div>
-        ) : panicLanding ? (
-          <WeatherView
-            isLanding
-            onOpenAuth={() => {
-              setPanicLanding(false);
-              if (!user) setShowAuth(true);
-            }}
-            onSpeak={handleSpeak}
-          />
-        ) : user ? (
+        {user ? (
           <DashboardShell
             user={user}
             prefs={prefs}
@@ -296,75 +370,21 @@ export default function App() {
                   />
                 );
               }
-              return (
-                <section className="card">
-                  <h2 className="card-title">{t(`nav.${tab}`)}</h2>
-                  <p className="muted">Section unavailable.</p>
-                </section>
-              );
+              return null;
             }}
           />
-        ) : showAuth ? (
-          <AuthScreen
-            onSuccess={handleAuthSuccess}
-            onBack={() => setShowAuth(false)}
-            onSpeak={handleSpeak}
-          />
         ) : (
-          <WeatherView
-            isLanding
-            onOpenAuth={() => setShowAuth(true)}
+          <AuthScreen
+            key={authMode}
+            initialMode={authMode === 'register' ? 'register' : 'login'}
+            onSuccess={handleAuthSuccess}
+            onBack={() => setAuthMode(null)}
             onSpeak={handleSpeak}
           />
         )}
       </main>
 
-      {sosOpen && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sos-title">
-          <div className="modal-card stack-md">
-            <h2 id="sos-title" className="card-title" style={{ color: 'var(--sos)' }}>
-              🚨 {t('sos.title')}
-            </h2>
-            <p className="muted" style={{ margin: 0 }}>
-              {t('sos.body')}
-            </p>
-            <a className="btn btn--danger" href="tel:991">
-              🚔 {t('sos.police')}
-            </a>
-            <a className="btn btn--danger" href="tel:7711">
-              📞 {t('sos.helpline')}
-            </a>
-            <button type="button" className="btn btn--secondary" onClick={handleShareSosLocation}>
-              📍 {t('sos.shareGps')}
-            </button>
-
-            {sosLinks && (
-              <div className="row-wrap">
-                <a className="btn btn--outline" href={sosLinks[0]}>
-                  💬 Send SMS
-                </a>
-                <a
-                  className="btn btn--outline"
-                  href={sosLinks[1]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  💚 Send WhatsApp
-                </a>
-              </div>
-            )}
-            {sosLinkMsg && !sosLinks && <div className="alert alert--info">{sosLinkMsg}</div>}
-
-            <button
-              type="button"
-              className="btn btn--outline"
-              onClick={() => setSosOpen(false)}
-            >
-              {t('sos.close')}
-            </button>
-          </div>
-        </div>
-      )}
+      {sosModal}
     </div>
   );
 }

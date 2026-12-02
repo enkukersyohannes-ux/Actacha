@@ -2,18 +2,21 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiRequest } from '../lib/api';
 
-export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
+export default function AuthScreen({ initialMode = 'login', onSuccess, onBack, onSpeak }) {
   const { t, i18n } = useTranslation();
-  const [mode, setMode] = useState('login'); // 'login' | 'register' | 'reset'
+  const [mode, setMode] = useState(initialMode); // 'login' | 'register' | 'reset'
+  const [regStep, setRegStep] = useState(1); // 1 -> 2 onboarding progress
+
   const [fullName, setFullName] = useState('');
   const [contact, setContact] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
   const [preferredLanguage, setPreferredLanguage] = useState(
-    i18n.language === 'en' ? 'en' : 'am'
+    i18n.language === 'am' ? 'am' : 'en'
   );
   const [usesScreenReader, setUsesScreenReader] = useState(false);
 
-  // Reset fields
   const [resetRequested, setResetRequested] = useState(false);
   const [resetCode, setResetCode] = useState('');
   const [demoCodeHint, setDemoCodeHint] = useState('');
@@ -28,22 +31,31 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) || /^\+?[0-9]{7,15}$/.test(cleaned);
   };
 
+  const handleNextStep = () => {
+    setError('');
+    if (fullName.trim().length < 2) {
+      setError(t('auth.errName'));
+      return;
+    }
+    if (!validateContact(contact)) {
+      setError(t('auth.errContact'));
+      return;
+    }
+    if (password.length < 8) {
+      setError(t('auth.errPassword'));
+      return;
+    }
+    setRegStep(2);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setInfo('');
 
     if (mode === 'register') {
-      if (fullName.trim().length < 2) {
-        setError(t('auth.errName'));
-        return;
-      }
-      if (!validateContact(contact)) {
-        setError(t('auth.errContact'));
-        return;
-      }
-      if (password.length < 8) {
-        setError(t('auth.errPassword'));
+      if (regStep === 1) {
+        handleNextStep();
         return;
       }
 
@@ -93,7 +105,6 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
       return;
     }
 
-    // Reset flow
     if (!validateContact(contact)) {
       setError(t('auth.errContact'));
       return;
@@ -108,9 +119,7 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
         });
         setResetRequested(true);
         setInfo(res.message);
-        if (res.demoResetCode) {
-          setDemoCodeHint(res.demoResetCode);
-        }
+        if (res.demoResetCode) setDemoCodeHint(res.demoResetCode);
       } else {
         if (!resetCode.trim() || newPassword.length < 8) {
           setError(t('auth.errResetFields'));
@@ -139,16 +148,23 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
     }
   };
 
+  const progressPct = mode === 'register' ? (regStep === 1 ? 50 : 100) : 0;
+
   return (
-    <section className="card stack-md" aria-labelledby="auth-heading">
+    <section className="card stack-md" style={{ maxWidth: 480, margin: '0 auto', width: '100%' }} aria-labelledby="auth-heading">
       <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-        <h2 id="auth-heading" className="card-title" style={{ margin: 0 }}>
-          {mode === 'register'
-            ? t('auth.registerTitle')
-            : mode === 'reset'
-              ? t('auth.resetTitle')
-              : t('auth.loginTitle')}
-        </h2>
+        <div>
+          <h2 id="auth-heading" className="card-title" style={{ margin: 0 }}>
+            {mode === 'register'
+              ? t('auth.registerTitle')
+              : mode === 'reset'
+                ? t('auth.resetTitle')
+                : t('auth.loginTitle')}
+          </h2>
+          <span className="muted" style={{ fontSize: '0.82rem' }}>
+            Enat • እናት
+          </span>
+        </div>
 
         <div className="row-wrap">
           {onSpeak && (
@@ -187,6 +203,7 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
           className={`btn btn--sm ${mode === 'register' ? 'btn--primary' : 'btn--outline'}`}
           onClick={() => {
             setMode('register');
+            setRegStep(1);
             setError('');
             setInfo('');
           }}
@@ -209,6 +226,20 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
         </button>
       </div>
 
+      {mode === 'register' && (
+        <div className="stack-sm" aria-label="Registration progress">
+          <div className="row-wrap" style={{ justifyContent: 'space-between', fontSize: '0.84rem' }}>
+            <strong>
+              Step {regStep} of 2 • ደረጃ {regStep}/2
+            </strong>
+            <span className="muted">{progressPct}% Complete</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
+        </div>
+      )}
+
       {error && (
         <div className="alert alert--danger" role="alert" aria-live="assertive">
           <span aria-hidden="true">⚠️</span>
@@ -227,59 +258,82 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
       )}
 
       <form className="stack-md" onSubmit={handleSubmit} noValidate>
-        {mode === 'register' && (
-          <div>
-            <label className="field-label" htmlFor="auth-fullname">
-              {t('auth.fullName')}
-            </label>
-            <input
-              id="auth-fullname"
-              type="text"
-              className="input"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              autoComplete="name"
-              required
-            />
-          </div>
-        )}
-
-        <div>
-          <label className="field-label" htmlFor="auth-contact">
-            {t('auth.contact')}
-          </label>
-          <input
-            id="auth-contact"
-            type="text"
-            className="input"
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
-            placeholder="e.g. +251911000000 or name@example.com"
-            autoComplete="username"
-            required
-          />
-        </div>
-
-        {mode !== 'reset' && (
-          <div>
-            <label className="field-label" htmlFor="auth-password">
-              {t('auth.password')}
-            </label>
-            <input
-              id="auth-password"
-              type="password"
-              className="input"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-              minLength={8}
-              required
-            />
-          </div>
-        )}
-
-        {mode === 'register' && (
+        {mode === 'register' && regStep === 1 && (
           <>
+            <div>
+              <label className="field-label" htmlFor="auth-fullname">
+                {t('auth.fullName')}
+              </label>
+              <input
+                id="auth-fullname"
+                type="text"
+                className="input"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                autoComplete="name"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="field-label" htmlFor="auth-contact">
+                {t('auth.contact')}
+              </label>
+              <input
+                id="auth-contact"
+                type="text"
+                className="input"
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+                placeholder="e.g. +251911000000 or name@example.com"
+                autoComplete="username"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="field-label" htmlFor="auth-password">
+                {t('auth.password')}
+              </label>
+              <div className="password-row">
+                <input
+                  id="auth-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                />
+                <button
+                  type="button"
+                  className="btn btn--outline btn--sm"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? '🙈 Hide' : '👁️ Show'}
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" className="btn btn--primary">
+              Continue to Accessibility Setup →
+            </button>
+          </>
+        )}
+
+        {mode === 'register' && regStep === 2 && (
+          <>
+            <div className="alert alert--info">
+              <span>♿</span>
+              <span>
+                <strong>Friendly Accessibility Setup • የተደራሽነት ምርጫ</strong>
+                <br />
+                Choose your language and whether you use a screen reader so Enat adapts to your needs right away.
+              </span>
+            </div>
+
             <div>
               <label className="field-label" htmlFor="auth-lang">
                 {t('auth.preferredLang')}
@@ -311,54 +365,141 @@ export default function AuthScreen({ onSuccess, onBack, onSpeak }) {
                 <span className="muted">{t('auth.screenReaderHint')}</span>
               </span>
             </label>
+
+            <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+              <button
+                type="button"
+                className="btn btn--outline"
+                onClick={() => setRegStep(1)}
+              >
+                ← Back
+              </button>
+              <button type="submit" className="btn btn--primary" disabled={submitting}>
+                {submitting ? '...' : t('auth.submitRegister')}
+              </button>
+            </div>
           </>
         )}
 
-        {mode === 'reset' && resetRequested && (
+        {mode === 'login' && (
           <>
             <div>
-              <label className="field-label" htmlFor="auth-reset-code">
-                {t('auth.resetCode')}
+              <label className="field-label" htmlFor="auth-contact">
+                {t('auth.contact')}
               </label>
               <input
-                id="auth-reset-code"
+                id="auth-contact"
                 type="text"
                 className="input"
-                value={resetCode}
-                onChange={(e) => setResetCode(e.target.value)}
-                inputMode="numeric"
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+                placeholder="e.g. +251911000000 or name@example.com"
+                autoComplete="username"
                 required
               />
             </div>
+
             <div>
-              <label className="field-label" htmlFor="auth-new-password">
-                {t('auth.newPassword')}
+              <label className="field-label" htmlFor="auth-password">
+                {t('auth.password')}
               </label>
-              <input
-                id="auth-new-password"
-                type="password"
-                className="input"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                autoComplete="new-password"
-                minLength={8}
-                required
-              />
+              <div className="password-row">
+                <input
+                  id="auth-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="btn btn--outline btn--sm"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? '🙈 Hide' : '👁️ Show'}
+                </button>
+              </div>
             </div>
+
+            <button type="submit" className="btn btn--primary" disabled={submitting}>
+              {submitting ? '...' : t('auth.submitLogin')}
+            </button>
           </>
         )}
 
-        <button type="submit" className="btn btn--primary" disabled={submitting}>
-          {submitting
-            ? '...'
-            : mode === 'register'
-              ? t('auth.submitRegister')
-              : mode === 'reset'
-                ? resetRequested
+        {mode === 'reset' && (
+          <>
+            <div>
+              <label className="field-label" htmlFor="auth-contact">
+                {t('auth.contact')}
+              </label>
+              <input
+                id="auth-contact"
+                type="text"
+                className="input"
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+                placeholder="e.g. +251911000000 or name@example.com"
+                required
+              />
+            </div>
+
+            {resetRequested && (
+              <>
+                <div>
+                  <label className="field-label" htmlFor="auth-reset-code">
+                    {t('auth.resetCode')}
+                  </label>
+                  <input
+                    id="auth-reset-code"
+                    type="text"
+                    className="input"
+                    value={resetCode}
+                    onChange={(e) => setResetCode(e.target.value)}
+                    inputMode="numeric"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="auth-new-password">
+                    {t('auth.newPassword')}
+                  </label>
+                  <div className="password-row">
+                    <input
+                      id="auth-new-password"
+                      type={showPassword ? 'text' : 'password'}
+                      className="input"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      autoComplete="new-password"
+                      minLength={8}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="btn btn--outline btn--sm"
+                      onClick={() => setShowPassword((s) => !s)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? '🙈 Hide' : '👁️ Show'}
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+
+            <button type="submit" className="btn btn--primary" disabled={submitting}>
+              {submitting
+                ? '...'
+                : resetRequested
                   ? t('auth.submitResetConfirm')
-                  : t('auth.submitResetCode')
-                : t('auth.submitLogin')}
-        </button>
+                  : t('auth.submitResetCode')}
+            </button>
+          </>
+        )}
       </form>
     </section>
   );

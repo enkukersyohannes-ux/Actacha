@@ -1,7 +1,28 @@
 {
   "appName": "እናት",
-  "tagline": "ደህንነቱ የተጠበቀ፣ ተደራሽ እና ለሴቶች የተዘጋጀ ጓደኛ",
+  "appNameBi": "እናት • Enat",
+  "tagline": "ተደራሽ የሴቶች ድጋፍ እና አገልግሎት መረብ",
   "demoNotice": "የማሳያ ሁነታ፡ የቦታ ያዥ መረጃ እና ምሳሌ ተመኖች ብቻ",
+  "landing": {
+    "ribbon": "ለኢትዮጵያ ሴቶች የተዘጋጀ ተደራሽ የድጋፍና የአገልግሎት መድረክ",
+    "badge": "ክብር ያለው ዲጂታል ድጋፍ • Enat",
+    "headline": "ለሴቶች የተዘጋጀ የዕለት ተዕለት ድጋፍ እና ተደራሽ አገልግሎት",
+    "subtext": "የአየር ሁኔታ፣ የስነ-ልቦና ባለሙያዎች፣ የሕግ እርዳታ፣ በGPS የአቅራቢያ አገልግሎቶች፣ የድምጽ መመሪያ እና የእናት ብድር ማስያ።",
+    "getStarted": "ጀምር • Get Started",
+    "signIn": "ግባ • Sign In",
+    "showcaseTitle": "የሞባይል መተግበሪያ ቅድመ-እይታ",
+    "featuresTitle": "ስድስት ዋና አገልግሎቶች • Six Core Pillars",
+    "footerTitle": "እናት • Enat — በመላው ኢትዮጵያ ለሴቶች ድጋፍ",
+    "footerDisclaimer": "እናት አጠቃላይ መረጃ እና የአገልግሎት መገናኛ ብቻ ትሰጣለች፤ የሕክምና፣ የሕግ ወይም የፋይናንስ ባለሙያ ምክርን አትተካም። አስቸኳይ አደጋ ላይ 991 ወይም 7711 ይደውሉ።",
+    "footerCopyright": "© 2026 እናት ኢትዮጵያ። አጠቃላይ መረጃ ብቻ።"
+  },
+  "status": {
+    "confirmed": "ተረጋግጧል • Confirmed",
+    "normal": "መደበኛ • Normal",
+    "logged": "ተመዝግቧል • Logged",
+    "pending": "በመጠባበቅ ላይ • Pending",
+    "approved": "ጸድቋል • Approved"
+  },
   "sos": {
     "button": "SOS አስቸኳይ",
     "title": "አስቸኳይ እርዳታ (SOS)",
@@ -57,14 +78,16 @@
     "voiceSummary": "የመግቢያ እና የምዝገባ ገጽ። ስልክ ወይም ኢሜይል እና የይለፍ ቃል ያስገቡ።"
   },
   "nav": {
-    "home": "ዳሽቦርድ",
-    "weather": "አየር ሁኔታ",
-    "psychologist": "ስነ-ልቦና",
-    "legal": "ሕግ",
-    "nearby": "አቅራቢያ",
-    "loan": "ብድር",
-    "calculator": "ካልኩሌተር",
-    "settings": "ቅንብሮች"
+    "home": "ዋና • Home",
+    "servicesHub": "አገልግሎት • Services",
+    "weather": "አየር ሁኔታ • Weather",
+    "psychologist": "ስነ-ልቦና • Psych",
+    "legal": "ሕግ • Legal",
+    "nearby": "አቅራቢያ • Nearby",
+    "loan": "ብድር • Loan",
+    "calculator": "ካልኩሌተር • Calc",
+    "settings": "ቅንብሮች • Settings",
+    "more": "ተጨማሪ • More"
   },
   "dashboard": {
     "welcome": "ሰላም",

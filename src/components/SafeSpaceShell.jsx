@@ -89,44 +89,47 @@ export default function SafeSpaceShell({ prefs, onPanicExit, renderSection }) {
         title="Double-tap corner to exit"
       />
 
-      <div className="demo-strip" role="status">
-        {t('demoBanner')}
+      <div className="ethiopia-ribbon" role="status">
+        <span className="ribbon-pill">DEMO</span>
+        <span>{t('demoBanner')}</span>
       </div>
 
-      <header className="top-header">
-        <div>
-          <strong style={{ color: 'var(--primary)' }}>{t('appTitle')}</strong>
-          <div className="muted" style={{ fontSize: '0.8rem' }}>
-            {t('youCanStop')}
+      <header className="site-header">
+        <div className="header-inner" style={{ padding: '10px 14px' }}>
+          <div>
+            <strong style={{ color: 'var(--primary)' }}>{t('appTitle')}</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>
+              {t('youCanStop')}
+            </div>
           </div>
-        </div>
 
-        <div className="header-actions">
-          <select
-            className="select"
-            style={{ width: 'auto', minHeight: 48, padding: '6px 10px' }}
-            aria-label="Safe Space Language"
-            value={i18n.language}
-            onChange={(e) => i18n.changeLanguage(e.target.value)}
-          >
-            {SAFE_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.label}
-              </option>
-            ))}
-          </select>
+          <div className="header-actions">
+            <select
+              className="select"
+              style={{ width: 'auto', minHeight: 48, padding: '6px 10px' }}
+              aria-label="Safe Space Language"
+              value={i18n.language}
+              onChange={(e) => i18n.changeLanguage(e.target.value)}
+            >
+              {SAFE_LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.label}
+                </option>
+              ))}
+            </select>
 
-          <button
-            type="button"
-            className="btn btn--danger btn--sm"
-            onClick={() => {
-              triggerHaptic(prefs?.haptics, [60]);
-              stopSpeaking();
-              onPanicExit();
-            }}
-          >
-            ✕ {t('quickExit')}
-          </button>
+            <button
+              type="button"
+              className="btn btn--danger btn--sm"
+              onClick={() => {
+                triggerHaptic(prefs?.haptics, [60]);
+                stopSpeaking();
+                onPanicExit();
+              }}
+            >
+              ✕ {t('quickExit')}
+            </button>
+          </div>
         </div>
       </header>
 

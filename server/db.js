@@ -404,5 +404,33 @@ export async function initDb() {
   } catch {
     // Column already exists
   }
+
+  // Enforce PostgreSQL / Supabase Row Level Security (RLS) on every table
+  if (usePostgres) {
+    const rlsStatements = [
+      'ALTER TABLE users ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE password_resets ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE providers ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE nearby_places ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE safe_callbacks ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE provider_requests ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE chat_messages ENABLE ROW LEVEL SECURITY',
+      'ALTER TABLE loan_applications ENABLE ROW LEVEL SECURITY',
+      'DROP POLICY IF EXISTS "Public read providers" ON providers',
+      'CREATE POLICY "Public read providers" ON providers FOR SELECT TO anon, authenticated USING (true)',
+      'DROP POLICY IF EXISTS "Public read nearby places" ON nearby_places',
+      'CREATE POLICY "Public read nearby places" ON nearby_places FOR SELECT TO anon, authenticated USING (true)',
+      'DROP POLICY IF EXISTS "Anonymous write-only safe callbacks" ON safe_callbacks',
+      'CREATE POLICY "Anonymous write-only safe callbacks" ON safe_callbacks FOR INSERT TO anon, authenticated WITH CHECK (char_length(anon_ref) BETWEEN 6 AND 32)',
+    ];
+    for (const stmt of rlsStatements) {
+      try {
+        await dbRun(stmt);
+      } catch {
+        // Non-Supabase plain Postgres without anon/authenticated roles still keeps ENABLE ROW LEVEL SECURITY active
+      }
+    }
+  }
+
   await seedIfEmpty();
 }

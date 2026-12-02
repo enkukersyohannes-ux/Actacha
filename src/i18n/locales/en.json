@@ -1,7 +1,28 @@
 {
   "appName": "Enat",
-  "tagline": "Accessible support, services, and tools for women",
+  "appNameBi": "Enat • እናት",
+  "tagline": "Accessible Care, Services & Support Network",
   "demoNotice": "Demo mode: placeholder providers, nearby pins, and sample Enat loan rates",
+  "landing": {
+    "ribbon": "Ethiopia's Accessible Women's Support, Services & Daily Companion",
+    "badge": "Dignified Digital Support for Ethiopia • እናት",
+    "headline": "Trusted Daily Support & Accessible Services for Women",
+    "subtext": "Live local weather, confidential counsellors, legal aid, GPS nearby care, voice-guided navigation, and Enat loan planning—designed for low-bandwidth and TalkBack.",
+    "getStarted": "Get Started • ጀምር",
+    "signIn": "Sign In • ግባ",
+    "showcaseTitle": "Interactive Mobile Preview",
+    "featuresTitle": "Six Pillars of Everyday Support • ስድስት ዋና አገልግሎቶች",
+    "footerTitle": "Enat • እናት — Supporting Women Across Ethiopia",
+    "footerDisclaimer": "Enat provides general information and service discovery and does not replace advice from qualified medical, legal, or financial professionals. In an emergency, call Police 991 or National Helpline 7711.",
+    "footerCopyright": "© 2026 Enat Ethiopia. General information only."
+  },
+  "status": {
+    "confirmed": "Confirmed • ተረጋግጧል",
+    "normal": "Normal • መደበኛ",
+    "logged": "Logged • ተመዝግቧል",
+    "pending": "Pending • በመጠባበቅ ላይ",
+    "approved": "Approved (Demo) • ጸድቋል"
+  },
   "sos": {
     "button": "SOS",
     "title": "Emergency SOS Help",
@@ -57,14 +78,16 @@
     "voiceSummary": "Login and registration screen. Enter your phone or email and password."
   },
   "nav": {
-    "home": "Dashboard",
-    "weather": "Weather",
-    "psychologist": "Psychologist",
-    "legal": "Legal Help",
-    "nearby": "Nearby GPS",
-    "loan": "Enat Loan",
-    "calculator": "Calculator",
-    "settings": "Settings"
+    "home": "Home • ዋና",
+    "servicesHub": "Services • አገልግሎት",
+    "weather": "Weather • አየር",
+    "psychologist": "Psychologist • ስነ-ልቦና",
+    "legal": "Legal Help • ሕግ",
+    "nearby": "Nearby • አቅራቢያ",
+    "loan": "Loan • ብድር",
+    "calculator": "Calculator • ካልኩሌተር",
+    "settings": "Settings • ቅንብር",
+    "more": "More • ተጨማሪ"
   },
   "dashboard": {
     "welcome": "Welcome",

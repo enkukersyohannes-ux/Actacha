@@ -357,10 +357,36 @@ export default function EnatLoanSection({ user, onSpeak }) {
                 <strong>
                   {Number(l.amount_etb).toLocaleString()} ETB • {l.term_months} mo ({l.annual_rate}%)
                 </strong>
-                <span className="badge">
-                  {l.status === 'Approved (Demo)' ? '✅' : l.status === 'Under Review' ? '🔍' : '📄'}{' '}
+                <span
+                  className={`status-pill ${
+                    l.status === 'Approved (Demo)'
+                      ? 'status-pill--confirmed'
+                      : l.status === 'Under Review'
+                        ? 'status-pill--pending'
+                        : ''
+                  }`}
+                >
+                  {l.status === 'Approved (Demo)' ? '✅' : l.status === 'Under Review' ? '⏳' : '📝'}{' '}
                   {l.status}
                 </span>
+              </div>
+              <div>
+                {(() => {
+                  const stage =
+                    l.status === 'Approved (Demo)' ? 3 : l.status === 'Under Review' ? 2 : 1;
+                  const pct = Math.round((stage / 3) * 100);
+                  return (
+                    <div className="stack-sm">
+                      <div className="row-wrap" style={{ justifyContent: 'space-between', fontSize: '0.82rem' }}>
+                        <span>Stage {stage} of 3</span>
+                        <strong>{pct}% Complete</strong>
+                      </div>
+                      <div className="progress-track">
+                        <div className="progress-fill" style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
               <div className="muted">
                 Purpose: {l.purpose} • Monthly: {Number(l.monthly_payment).toLocaleString()} ETB

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { evaluateExpression } from '../lib/calculatorMath';
 
 const SECRET_EXPRESSION = '12+34';
@@ -7,45 +7,54 @@ export default function CalculatorTool({ onHaptic, onUnlockSafeSpace }) {
   const [expression, setExpression] = useState('');
   const [display, setDisplay] = useState('0');
   const [evaluated, setEvaluated] = useState(false);
+  const stateRef = useRef({ expression: '', evaluated: false });
 
   const press = (val) => {
     onHaptic?.();
+    const cur = stateRef.current;
+
     if (val === 'C') {
+      stateRef.current = { expression: '', evaluated: false };
       setExpression('');
       setDisplay('0');
       setEvaluated(false);
       return;
     }
     if (val === '⌫') {
-      if (evaluated) {
+      if (cur.evaluated) {
         press('C');
         return;
       }
-      const next = expression.slice(0, -1);
+      const next = cur.expression.slice(0, -1);
+      stateRef.current = { expression: next, evaluated: false };
       setExpression(next);
       setDisplay(next || '0');
       return;
     }
     if (val === '=') {
-      const normalized = expression.replace(/\s+/g, '');
+      const normalized = cur.expression.replace(/\s+/g, '');
       if (normalized === SECRET_EXPRESSION && onUnlockSafeSpace) {
+        stateRef.current = { expression: '', evaluated: false };
         setExpression('');
         setDisplay('0');
         setEvaluated(false);
         onUnlockSafeSpace();
         return;
       }
-      if (!expression) return;
-      const res = evaluateExpression(expression);
+      if (!cur.expression) return;
+      const res = evaluateExpression(cur.expression);
+      const nextExpr = res === 'Error' ? '' : res;
+      stateRef.current = { expression: nextExpr, evaluated: true };
       setDisplay(res);
-      setExpression(res === 'Error' ? '' : res);
+      setExpression(nextExpr);
       setEvaluated(true);
       return;
     }
 
-    const base = evaluated && !'+-×÷'.includes(val) ? '' : expression;
-    setEvaluated(false);
+    const base = cur.evaluated && !'+-×÷'.includes(val) ? '' : cur.expression;
     const next = base === '0' && !'+-×÷.'.includes(val) ? val : `${base}${val}`;
+    stateRef.current = { expression: next, evaluated: false };
+    setEvaluated(false);
     setExpression(next);
     setDisplay(next);
   };
